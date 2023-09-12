@@ -1,0 +1,7 @@
+[24-Jul-2023 04:03:50 UTC] PHP Fatal error:  Uncaught PDOException: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'content' cannot be null in /home/ofsaeefh/edugpt.com/admin/class/Action.class.php:96
+Stack trace:
+#0 /home/ofsaeefh/edugpt.com/admin/class/Action.class.php(96): PDO->exec()
+#1 /home/ofsaeefh/edugpt.com/admin/modules/pages/action.php(18): Action->add()
+#2 /home/ofsaeefh/edugpt.com/admin/modules/pages/action.php(46): handleAction()
+#3 {main}
+  thrown in /home/ofsaeefh/edugpt.com/admin/class/Action.class.php on line 96
