@@ -29,5 +29,8 @@ RewriteRule ^([a-z_]+)/add/?$ ./modules/%1/form.php [L,QSA]
 RewriteCond %{REQUEST_URI} ^/admin/([a-z_]+)/view-chat/([0-9]+)/?$
 RewriteRule ^([a-z_]+)/view-chat/([0-9]+)/?$ ./modules/%1/view-chat.php?id=$2&action=view-chat [L,QSA]
 
+RewriteCond %{REQUEST_URI} ^/admin/([a-z_]+)/view-threads/([0-9]+)/?$
+RewriteRule ^([a-z_]+)/view-threads/([0-9]+)/?$ ./modules/%1/view-threads.php?id=$2&action=view-threads [L,QSA]
+
 RewriteCond %{REQUEST_URI} ^/admin/([a-z_]+)/view-purchases/([0-9]+)/?$
 RewriteRule ^([a-z_]+)/view-purchases/([0-9]+)/?$ ./modules/%1/view-purchases.php?id=$2&action=view-purchases [L,QSA]
