@@ -2,3 +2,6 @@
 .DS_Store
 /vendor/
 /composer/
+local.php
+.idea/
+.htaccess.swp

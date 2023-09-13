@@ -6,7 +6,8 @@ require_once(__DIR__."/../../inc/includes.php");
 require_once(__DIR__."/../../inc/header.php");
 require_once(__DIR__."/../../helpers/render-header-module.php");
 renderLanguageSection("<i class='bi bi-cpu fs-3'></i> Prompts", $module_name, "Add new AI");
-$get = $prompts->getList();
+$get = $prompts->getAdminListWithMessageCount();
+
 require_once(__DIR__."/../../helpers/message-session.php");
 ?>
 
@@ -86,6 +87,7 @@ require_once(__DIR__."/../../helpers/message-session.php");
           <tbody id="sortableTableBody" data-module="<?php echo $module_name; ?>">
             <?php 
             foreach ($get as $show) {
+
             $getPromptPackage = $prompts_credits_packs->getListByIdPrompt($show->id)->FetchAll();
             $show = array_map(function ($value) {
                 return is_string($value) ? stripslashes($value) : $value;
@@ -129,8 +131,7 @@ require_once(__DIR__."/../../helpers/message-session.php");
               ?>                
               </td>        
               <td class="text-end">
-                
-<a href="<?php echo $base_url; ?>/admin/prompts/messages-json.php?prompt_id=<?php echo $show->id; ?>" class="btn btn-secondary btn-sm"><i class="bi bi-chat-left-text"></i> View Messages</a>
+<a href="<?php echo $base_url; ?>/admin/prompts/view-threads/<?php echo $show->id; ?>" class="btn btn-secondary btn-sm"><i class="bi bi-chat-left-text"></i> Threads (<?php echo $show->thread_count; ?>)</a>
 <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal" data-module="<?php echo $module_name; ?>"  data-id="<?php echo $show->id; ?>"><i class="bi bi-trash-fill fs-6"></i></button>
                 <a href="<?php echo $base_url."/admin/".$module_name."/edit/".$show->id; ?>" class="btn btn-primary btn-sm"><i class="bi bi-pencil-square fs-6"></i></a>
               </td>

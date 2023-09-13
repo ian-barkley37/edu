@@ -9,6 +9,24 @@ class Prompts extends Action{
         return $this->query("SELECT * FROM $this->table ORDER BY item_order ASC LIMIT $limit");
     }
 
+    public function getAdminListWithMessageCount(?string $order = NULL, int $limit = 999999) {
+        return $this->query("SELECT
+            prompts.*, 
+            COUNT(DISTINCT messages.id_thread) AS thread_count
+        FROM
+            prompts
+        INNER JOIN
+            messages
+        ON 
+            prompts.id = messages.id_prompt
+        GROUP BY
+            prompts.id
+        ORDER BY
+            prompts.item_order ASC 
+        LIMIT $limit");
+    }
+
+
     public function getListByIDS($ids) {
         return $this->query("SELECT * FROM $this->table WHERE id IN ($ids)");
     }

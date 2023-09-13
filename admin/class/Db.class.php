@@ -21,7 +21,11 @@ class Db {
     }
 
     public function __construct() {
-        require realpath(dirname(__FILE__)) . "/config.php";
+        if(file_exists(realpath(dirname(__FILE__)).'/../../local.php')) {
+            require realpath(dirname(__FILE__)).'/../../local.php';
+        } else {
+            require realpath(dirname(__FILE__)) . "/config/production.php";
+        }
 
         $this->host = $host;
         $this->user = $user;
