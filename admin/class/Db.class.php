@@ -26,6 +26,9 @@ class Db {
             $this->user = $_ENV['DB_USER'];
             $this->password = $_ENV['DB_PASSWORD'];
             $this->dbname = $_ENV['DB_NAME'];
+            if(!empty($_ENV['DB_PORT'])) {
+                $this->port = $_ENV['DB_PORT'];
+            }
         } else {
             require realpath(dirname(__FILE__)) . "/../config/production.php";
             $this->host = $host;
