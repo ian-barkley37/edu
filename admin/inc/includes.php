@@ -5,6 +5,9 @@ if (session_status() == PHP_SESSION_NONE) {
 require_once(__DIR__ . '/Autoloader.php');
 require_once(__DIR__ . '/../../vendor/autoload.php');
 
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__.'/../../');
+$dotenv->safeLoad();
+
 $prompts = new Prompts();
 $categories = new Categories();
 $customers = new Customers();

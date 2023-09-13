@@ -21,16 +21,18 @@ class Db {
     }
 
     public function __construct() {
-        if(file_exists(realpath(dirname(__FILE__)).'/../../local.php')) {
-            require realpath(dirname(__FILE__)).'/../../local.php';
+        if(!empty($_ENV['DB_HOST'])) {
+            $this->host = $_ENV['DB_HOST'];
+            $this->user = $_ENV['DB_USER'];
+            $this->password = $_ENV['DB_PASSWORD'];
+            $this->dbname = $_ENV['DB_NAME'];
         } else {
-            require realpath(dirname(__FILE__)) . "/config/production.php";
+            require realpath(dirname(__FILE__)) . "/../config/production.php";
+            $this->host = $host;
+            $this->user = $user;
+            $this->password = $password;
+            $this->dbname = $dbname;
         }
-
-        $this->host = $host;
-        $this->user = $user;
-        $this->password = $password;
-        $this->dbname = $dbname;
         $this->init();
     }
 

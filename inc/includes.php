@@ -9,6 +9,9 @@ require_once(__DIR__ . '/../admin/inc/Autoloader.php');
 require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../inc/functions.php');
 
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__.'/../');
+$dotenv->safeLoad();
+
 // Instantiate required classes
 $badwords = new Badwords();
 $categories = new Categories();

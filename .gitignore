@@ -5,3 +5,4 @@
 local.php
 .idea/
 .htaccess.swp
+.env
