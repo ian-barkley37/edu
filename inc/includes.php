@@ -9,6 +9,8 @@ require_once(__DIR__ . '/../admin/inc/Autoloader.php');
 require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../inc/functions.php');
 
+
+
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__.'/../');
 $dotenv->safeLoad();
 
@@ -162,5 +164,133 @@ function showVipCard($idPrompt){
 
     if($vipCheckResult){
         echo '<div class="card-vip"><img src="/img/icon-vip.svg" alt="'.$lang['vip_label'].'" title="'.$lang['vip_label'].'"><span>'.$lang['vip_label'].'</span></div>';
+    }
+}
+
+
+
+
+function getEmailBody($name) {
+    if(!file_exists(__DIR__.'/../_emails/'.$name)) {
+        die('email body does not exsit'. __DIR__.'/../_emails/'.$name);
+    }
+
+    return file_get_contents(__DIR__.'/../_emails/'.$name);
+}
+
+function getEmailTemplate($data = []) {
+
+    $html = '<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-color: #f0f0f0;
+    }
+    .email-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #fff;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .header, .footer {
+        background-color: #2c3e50;
+        color: #ecf0f1;
+        padding: 20px;
+        text-align: center;
+    }
+    .body {
+        padding: 20px;
+        color: #2c3e50;
+    }
+</style>
+</head>
+<body>
+<div class="email-container">
+    <div class="header">
+         {{title}}
+    </div>
+    <div class="body">
+        {{content}}
+    </div>
+    <div class="footer">
+        &copy; 2023 eduGPT.com, All rights reserved.
+    </div>
+</div>
+</body>
+</html>
+';
+
+    if(!empty($data['content'])) {
+        $html = str_replace('{{content}}', $data['content'], $html);
+    }
+
+    if(!empty($data['title'])) {
+        $html = str_replace('{{title}}', $data['title'], $html);
+    } else {
+        $html = str_replace('{{title}}', 'Welcome to eduGPT.com', $html);
+    }
+
+    return $html;
+}
+
+function sendEmail($fields) {
+    global $config;
+    $mail = new PHPMailer\PHPMailer\PHPMailer(true);
+
+    try {
+        // Configurações do servidor
+        //$mail->SMTPDebug = SMTP::DEBUG_SERVER;
+        $mail->SMTPDebug = 0; //Debug
+        $mail->SMTPOptions = array(
+            'ssl' => array(
+                'verify_peer' => $config->smtp_verify_peer == 1 ? true : false,
+                'verify_peer_name' => $config->smtp_verify_peer_name == 1 ? true : false,
+                'allow_self_signed' => $config->smtp_allow_self_signed == 1 ? true : false
+            )
+        );
+        if (!empty($config->smtp_secure)) {
+            $mail->SMTPSecure = $config->smtp_secure;
+        }
+        $mail->CharSet = $config->smtp_charset;
+        $mail->isSMTP();
+        $mail->Host = $config->smtp_host;
+        $mail->SMTPAuth = ($config->smtp_auth == 1) ? true : false;
+        $mail->Username = $config->smtp_username;
+        $mail->Password = $config->smtp_password;
+        $mail->Port = $config->smtp_port;
+
+        // Remetente e destinatário
+        $mail->setFrom($config->smtp_from, $config->smtp_from_name);
+        $mail->addAddress($fields['email'], $fields['recipient_name']);
+
+        // Conteúdo do e-mail
+        $mail->isHTML(true);
+        $mail->Subject = $fields['subject'];
+
+        if($fields['type'] == 'reset_password_code'){
+            $fields['content'] = str_replace('{{code}}', $fields['reset_password_code'], $config->email_template_recovery_code);
+        }
+
+        if(!empty($fields['content'])) {
+            $mail->Body = getEmailTemplate($fields);
+        }
+
+        $mail->send();
+
+
+        var_dump($mail);
+        die;
+        return true;
+    } catch (PHPMailer\PHPMailer\Exception $e) {
+
+        var_dump($e->getMessage()); die;
+        return false;
     }
 }
