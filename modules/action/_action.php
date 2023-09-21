@@ -69,21 +69,21 @@ if (isset($_POST['action'])) {
         }
 
             //SEND A WELCOME EMAIL TO THE CUSTOMERS
+          if(!empty($_ENV['ENABLE_WELCOME_EMAIL'])) {
+              //NOT USING THE CONFIG TO SET THIS STUFF BECAUSE THAT
+              $smtp_fields = array(
+                  'subject' => "Welcome to EduGPT",
+                  'email' => $checkCustomer->email,
+                  'type' => 'user_welcome_email',
+                  'recipient_name' => $checkCustomer->name
+              );
 
-          //NOT USING THE CONFIG TO SET THIS STUFF BECAUSE THAT
-          $smtp_fields = array(
-              'subject' => "Welcome to EduGPT",
-              'email' => $checkCustomer->email,
-              'type' => 'user_welcome_email',
-              'recipient_name' => $checkCustomer->name
-          );
+              $welcome_email_body = getEmailBody('user_welcome.html');
 
-          $welcome_email_body = getEmailBody('user_welcome.html');
+              $smtp_fields['content'] = $welcome_email_body;
 
-          $smtp_fields['content'] = $welcome_email_body;
-
-          $emailSent = sendEmail($smtp_fields);
-
+              $emailSent = sendEmail($smtp_fields);
+          }
 
  
           if(isset($_SESSION['buy_credit_id']) && !empty($_SESSION['buy_credit_id'])){
