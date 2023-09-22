@@ -32,7 +32,7 @@
 <body>
 <div class="email-container">
     <div class="header">
-        <img src="<?php echo $_ENV['BASE_URL']; ?>'/public_uploads/email-logo.png">
+        <img src="<?php echo $_ENV['BASE_URL']; ?>/public_uploads/email-logo.png">
     </div>
     <div class="body">
         {{content}}

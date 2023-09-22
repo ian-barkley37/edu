@@ -83,7 +83,7 @@ if (isset($_POST['action'])) {
                   $smtp_fields['content'] = $welcome_email_body;
                   $emailSent = sendEmail($smtp_fields);
               } catch (Throwable $t) {
-                die($t->getMessage());
+                //do not not sign someone up because we can't send email
               }
 
           }
