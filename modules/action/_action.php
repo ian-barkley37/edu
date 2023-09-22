@@ -3,55 +3,11 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-function sendEmail($fields) {
-  global $config;
-    $mail = new PHPMailer(true);
-
-    try {
-        // Configurações do servidor
-        //$mail->SMTPDebug = SMTP::DEBUG_SERVER;
-        $mail->SMTPDebug = 0; //Debug
-        $mail->SMTPOptions = array(
-            'ssl' => array(
-            'verify_peer' => $config->smtp_verify_peer == 1 ? true : false,
-            'verify_peer_name' => $config->smtp_verify_peer_name == 1 ? true : false,
-            'allow_self_signed' => $config->smtp_allow_self_signed == 1 ? true : false
-            )
-        );      
-        if (!empty($config->smtp_secure)) {
-            $mail->SMTPSecure = $config->smtp_secure;
-        }        
-        $mail->CharSet = $config->smtp_charset;  
-        $mail->isSMTP();
-        $mail->Host = $config->smtp_host;
-        $mail->SMTPAuth = ($config->smtp_auth == 1) ? true : false;
-        $mail->Username = $config->smtp_username; 
-        $mail->Password = $config->smtp_password;
-        $mail->Port = $config->smtp_port;
-
-        // Remetente e destinatário
-        $mail->setFrom($config->smtp_from, $config->smtp_from_name); 
-        $mail->addAddress($fields['email'], $fields['recipient_name']);
-
-        // Conteúdo do e-mail
-        $mail->isHTML(true);
-        $mail->Subject = $fields['subject'];
-        if($fields['type'] == 'reset_password_code'){
-          $mail->Body = str_replace('{{code}}', $fields['reset_password_code'], $config->email_template_recovery_code);
-        }
-        $mail->send();
-
-        return true;
-    } catch (Exception $e) {
-        return false;
-    }
-}
-
 
 if (isset($_POST['action'])) {
-	require_once("../../inc/includes.php");
-  require_once("../../vendor/autoload.php");
 
+    require_once("../../inc/includes.php");
+    require_once("../../vendor/autoload.php");
 
 	// Escape single quotes and other special characters
 	foreach ($_POST as $key => $value) {
@@ -61,7 +17,7 @@ if (isset($_POST['action'])) {
 
 	  //====Create Account====
     if ($_POST['action'] == "create-account") {
-
+        
       if (empty($_POST['email']) || empty($_POST['password']) || empty($_POST['name'])) {
         redirect($base_url.'/sign-up', $lang['error_invalid_data'], 'error');
       }
@@ -112,6 +68,26 @@ if (isset($_POST['action'])) {
         if (isset($_GET['chat'])) {
             unset($_GET['chat']);
         }
+
+            //SEND A WELCOME EMAIL TO THE CUSTOMERS
+          if(!empty($_ENV['ENABLE_WELCOME_EMAIL'])) {
+              try {
+                  //NOT USING THE CONFIG TO SET THIS STUFF BECAUSE THAT
+                  $smtp_fields = array(
+                      'subject' => "Welcome to EduGPT",
+                      'email' => $checkUserData->email,
+                      'type' => 'user_welcome_email',
+                      'recipient_name' => $checkUserData->name
+                  );
+                  $welcome_email_body = getEmailBody('user_welcome');
+                  $smtp_fields['content'] = $welcome_email_body;
+                  $emailSent = sendEmail($smtp_fields);
+              } catch (Throwable $t) {
+                die($t->getMessage());
+              }
+
+          }
+
  
           if(isset($_SESSION['buy_credit_id']) && !empty($_SESSION['buy_credit_id'])){
             redirect($base_url.'/recharge-credits/'.$_SESSION['buy_credit_id']."?payment_method=".$_SESSION['payment_method'], '', 'success');
@@ -258,6 +234,7 @@ if (isset($_POST['action'])) {
       );
 
       $emailSent = sendEmail($smtp_fields);
+
 
       }else{
         unset($_POST['recovery_password_token']);
