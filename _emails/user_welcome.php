@@ -10,13 +10,15 @@
         <li><strong>Team Collaboration:</strong> Collaborate with a team of AI educators pre-trained to assist you in a wide array of teaching needs. Enhance and align the AI’s content with your curriculum seamlessly.</li>
         <li><strong>Wide Implementation:</strong> Our platform can be integrated at both the school and district levels, broadening the horizons for AI-assisted education.</li>
     </ul>
-
+    <?php if(!empty($_ENV['FACEBOOK_GROUP'])) : ?>
     <h2>Join Our Facebook Group</h2>
-    <p>We invite you to join our exclusive <a href="YOUR_FACEBOOK_GROUP_LINK_HERE" style="color: #3498db;">Facebook group</a> where you can connect with other educators, share experiences, and gain insights into making the most of eduGPT.</p>
+    <p>We invite you to join our exclusive <a href="<?php echo $_ENV['FACEBOOK_GROUP']; ?>" style="color: #3498db;">Facebook group</a> where you can connect with other educators, share experiences, and gain insights into making the most of eduGPT.</p>
+    <?php endif; ?>
 
+    <?php if(!empty($_ENV['SUPPORT_LINK'])) : ?>
     <h2>We Value Your Feedback</h2>
-    <p>Your feedback is crucial in helping us grow and evolve. Please don't hesitate to <a href="YOUR_FEEDBACK_LINK_HERE" style="color: #3498db;">share your thoughts</a> on your experience with eduGPT.</p>
-
+    <p>Your feedback is crucial in helping us grow and evolve. Please don't hesitate to <a href="<?php echo $_ENV['SUPPORT_LINK']; ?>" style="color: #3498db;">share your thoughts</a> on your experience with eduGPT.</p>
+    <?php endif; ?>
     <p>Thank you for being a part of our journey to revolutionize education. We look forward to seeing the incredible impact you will make with eduGPT.</p>
 
     <p>Warm regards,<br>The eduGPT Team</p>

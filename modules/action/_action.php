@@ -3,6 +3,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
+
 if (isset($_POST['action'])) {
 
     require_once("../../inc/includes.php");
@@ -70,19 +71,21 @@ if (isset($_POST['action'])) {
 
             //SEND A WELCOME EMAIL TO THE CUSTOMERS
           if(!empty($_ENV['ENABLE_WELCOME_EMAIL'])) {
-              //NOT USING THE CONFIG TO SET THIS STUFF BECAUSE THAT
-              $smtp_fields = array(
-                  'subject' => "Welcome to EduGPT",
-                  'email' => $checkCustomer->email,
-                  'type' => 'user_welcome_email',
-                  'recipient_name' => $checkCustomer->name
-              );
+              try {
+                  //NOT USING THE CONFIG TO SET THIS STUFF BECAUSE THAT
+                  $smtp_fields = array(
+                      'subject' => "Welcome to EduGPT",
+                      'email' => $checkUserData->email,
+                      'type' => 'user_welcome_email',
+                      'recipient_name' => $checkUserData->name
+                  );
+                  $welcome_email_body = getEmailBody('user_welcome');
+                  $smtp_fields['content'] = $welcome_email_body;
+                  $emailSent = sendEmail($smtp_fields);
+              } catch (Throwable $t) {
+                die($t->getMessage());
+              }
 
-              $welcome_email_body = getEmailBody('user_welcome.html');
-
-              $smtp_fields['content'] = $welcome_email_body;
-
-              $emailSent = sendEmail($smtp_fields);
           }
 
  

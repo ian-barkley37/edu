@@ -171,61 +171,46 @@ function showVipCard($idPrompt){
 
 
 function getEmailBody($name) {
-    if(!file_exists(__DIR__.'/../_emails/'.$name)) {
-        die('email body does not exsit'. __DIR__.'/../_emails/'.$name);
-    }
+    $path = __DIR__.'/../_emails/'.$name.'.php';
 
-    return file_get_contents(__DIR__.'/../_emails/'.$name);
+    if(!file_exists($path)) {
+        return null;
+    }
+    // Start output buffering
+    ob_start();
+
+    // Include the PHP file. This will execute it, and any output will be captured by the buffer
+    include $path;
+
+    // Get the contents of the output buffer
+    $output = ob_get_contents();
+
+    // End output buffering and clean the buffer
+    ob_end_clean();
+
+    return $output;
 }
+
 
 function getEmailTemplate($data = []) {
 
-    $html = '<!DOCTYPE html>
-<html>
-<head>
-<style>
-    body {
-        margin: 0;
-        padding: 0;
-        font-family: Arial, sans-serif;
-        background-color: #f0f0f0;
+    $path = __DIR__.'/../_emails/template.php';
+
+    if(!file_exists($path)) {
+        return null;
     }
-    .email-container {
-        width: 100%;
-        max-width: 600px;
-        margin: 0 auto;
-        background-color: #fff;
-        overflow: hidden;
-        border-radius: 8px;
-        box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    .header, .footer {
-        background-color: #2c3e50;
-        color: #ecf0f1;
-        padding: 20px;
-        text-align: center;
-    }
-    .body {
-        padding: 20px;
-        color: #2c3e50;
-    }
-</style>
-</head>
-<body>
-<div class="email-container">
-    <div class="header">
-         {{title}}
-    </div>
-    <div class="body">
-        {{content}}
-    </div>
-    <div class="footer">
-        &copy; 2023 eduGPT.com, All rights reserved.
-    </div>
-</div>
-</body>
-</html>
-';
+
+    // Start output buffering
+    ob_start();
+
+    // Include the PHP file. This will execute it, and any output will be captured by the buffer
+    include $path;
+
+    // Get the contents of the output buffer
+    $html = ob_get_contents();
+
+    // End output buffering and clean the buffer
+    ob_end_clean();
 
     if(!empty($data['content'])) {
         $html = str_replace('{{content}}', $data['content'], $html);
@@ -266,7 +251,7 @@ function sendEmail($fields) {
         $mail->Password = $config->smtp_password;
         $mail->Port = $config->smtp_port;
 
-        // Remetente e destinatário
+
         $mail->setFrom($config->smtp_from, $config->smtp_from_name);
         $mail->addAddress($fields['email'], $fields['recipient_name']);
 
@@ -283,10 +268,6 @@ function sendEmail($fields) {
         }
 
         $mail->send();
-
-
-        var_dump($mail);
-        die;
         return true;
     } catch (PHPMailer\PHPMailer\Exception $e) {
 
