@@ -271,7 +271,6 @@ function sendEmail($fields) {
         return true;
     } catch (PHPMailer\PHPMailer\Exception $e) {
 
-        var_dump($e->getMessage()); die;
         return false;
     }
 }
