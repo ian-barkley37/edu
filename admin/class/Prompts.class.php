@@ -15,7 +15,7 @@ class Prompts extends Action{
             COUNT(DISTINCT messages.id_thread) AS thread_count
         FROM
             prompts
-        INNER JOIN
+        LEFT JOIN
             messages
         ON 
             prompts.id = messages.id_prompt
