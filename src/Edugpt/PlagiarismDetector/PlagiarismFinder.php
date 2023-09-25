@@ -102,15 +102,6 @@ class PlagiarismFinder {
         return $hashes;
     }
 
-
-
-
-
-
-
-
-
-
     public function storeHashedContent(array $sentences, $source = null) {
 
         foreach($sentences as $sentence) {
@@ -126,15 +117,4 @@ class PlagiarismFinder {
 
 
 
-
-
-    public function checkPlagiarism($content) {
-
-
-
-        $stmt = $this->pdo->prepare("SELECT 1 FROM chatgpt_responses WHERE content_hash = ?");
-        $stmt->execute([$hash]);
-
-        return $stmt->fetchColumn();
-    }
 }

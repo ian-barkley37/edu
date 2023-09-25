@@ -29,12 +29,12 @@ class PlagiarismHashes extends Action{
         return $results ? $results : null;  // return null if no results
     }
 
-    public function insertHashedRow(string $text, $source = null) {
+    public function insertHashedRow(string $text, ?int $message_id = null) {
 
         $data = [];
         $data['text'] = $text;
         $data['text_hash'] = StringUtils::eduGPTHash($text);
-        $data['source'] = $source;
+        $data['message_id'] = $message_id;
 
         $this->insertRecord($this->table, $data);
     }

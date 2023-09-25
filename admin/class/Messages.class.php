@@ -89,4 +89,14 @@ class Messages extends Action{
         ");
     }
 
+    public function getAssistantMessageId(int $id) {
+        return $this->query("
+           SELECT * FROM `messages` WHERE `role` = 'assistant' AND `id` >= $id LIMIT 0,1000
+        ");
+    }
+
+
+
+
+
 }
