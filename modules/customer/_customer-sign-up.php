@@ -35,7 +35,7 @@ $getTermsPage = $pages->get(1);
                 <form action="<?php echo $base_url; ?>/action" method="post" novalidate>
 
                     <div class="form-floating mb-3">
-                        <input name="school_name" type="text" class="form-control" id="floatingInputName" placeholder="School Name" value="<?php echo isset($_SESSION['form_school_name']) ? $_SESSION['form_school_name'] : ''; ?>" required>
+                        <input name="school_name" type="text" class="form-control" id="floatingInputName" placeholder="School Name" value="<?php echo isset($_SESSION['form_school_name']) ? $_SESSION['form_school_name'] : ''; ?>">
                         <label for="floatingInputName">School Name</label>
                     </div>
 
