@@ -63,6 +63,31 @@ class Db {
         return $this->pdo;
     }
 
+
+
+    /**
+     * Insert a new record into a table.
+     *
+     * @param string $tableName The name of the table.
+     * @param array $data Associative array of columns and values to insert.
+     *
+     * @return bool True on success, false on failure.
+     */
+    public function insertRecord(string $tableName, array $data): bool {
+        // Generate placeholders
+        $placeholders = str_repeat('?,', count($data) - 1) . '?';
+
+        // Build the SQL statement
+        $sql = "INSERT INTO {$tableName} (" . implode(',', array_keys($data)) . ") VALUES ({$placeholders})";
+
+        // Prepare the statement
+        $stmt = $this->pdo->prepare($sql);
+
+        // Bind the parameters and execute the query
+        return $stmt->execute(array_values($data));
+    }
+
+
     /**
      * Close connection database
      **/
