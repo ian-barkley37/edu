@@ -32,8 +32,9 @@ if (isset($_POST['action'])) {
         if(!$response->success){
           redirect($base_url.'/sign-up', $lang['error_invalid_recaptcha'], 'error');
         }
-      }      
+      }
 
+      $_SESSION['form_school_name'] = $_POST['school_name'];
       $_SESSION['form_name'] = $_POST['name'];
       $_SESSION['form_email'] = $_POST['email'];
       $_SESSION['form_password'] = $_POST['password'];
@@ -54,7 +55,8 @@ if (isset($_POST['action'])) {
         unset($_SESSION['form_name']);
         unset($_SESSION['form_email']);
         unset($_SESSION['form_password']);
-
+        unset( $_SESSION['form_school_name']);
+        
         $lastInsertId = $customers->getLastInsertId();
         $checkUserData = $customers->get($lastInsertId);
 

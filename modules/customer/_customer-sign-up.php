@@ -33,7 +33,13 @@ $getTermsPage = $pages->get(1);
 
                 <!-- Login -->
                 <form action="<?php echo $base_url; ?>/action" method="post" novalidate>
-                  <div class="form-floating mb-3">
+
+                    <div class="form-floating mb-3">
+                        <input name="school_name" type="text" class="form-control" id="floatingInputName" placeholder="School Name" value="<?php echo isset($_SESSION['form_school_name']) ? $_SESSION['form_school_name'] : ''; ?>" required>
+                        <label for="floatingInputName">School Name</label>
+                    </div>
+
+                    <div class="form-floating mb-3">
                     <input name="name" type="text" class="form-control" id="floatingInputName" placeholder="<?php echo $lang['my_account_name_input']; ?>" value="<?php echo isset($_SESSION['form_name']) ? $_SESSION['form_name'] : ''; ?>" required>
                     <label for="floatingInputName"><?php echo $lang['my_account_name_input']; ?></label>
                   </div>      
