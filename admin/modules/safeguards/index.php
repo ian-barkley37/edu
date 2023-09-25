@@ -15,9 +15,13 @@ renderLanguageSection("<i class='bi bi-shield-slash fs-3'></i> Safeguards  Beta"
 require_once(__DIR__."/../../helpers/message-session.php");
 
 if(!empty($_POST['original'])) {
+
+    var_dump($_POST['original']);
+
     $plarg = new PlagiarismFinder($_POST['original']);
 
     $plarg->processOriginal();
+
     $text = $plarg->highlightPlagiarism();
 }
 

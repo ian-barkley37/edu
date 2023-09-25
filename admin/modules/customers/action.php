@@ -31,6 +31,15 @@ function handleAction($module_name, $action, $id = null) {
                     redirect("/admin/{$module_name}/edit/{$_POST['id']}", "The new email entered is already in use, try another one", "error");
                 }
             }
+
+            if($_POST['credits'] > $checkCustomerEmail->credits) {
+                try {
+
+                } catch(Throwable $t) {
+                    //don't not save if we can't email
+                }
+            }
+
             
             $result = $module_object->update($id);
             $message = $result ? 'Record updated successfully.' : 'An error occurred while updating the record. Please try again.';
