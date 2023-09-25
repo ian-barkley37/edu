@@ -6,6 +6,16 @@
         "phpoffice/phpword": "^1.0",
         "vlucas/phpdotenv": "^5.5"
     },
+    "autoload": {
+        "classmap": [
+            "admin/class/Db.class.php",
+            "admin/class/Action.class.php",
+            "admin/class/PlagiarismHashes.class.php"
+        ],
+        "psr-4": {
+            "Edugpt\\": "src/Edugpt/"
+        }
+    },
     "require-dev": {
         "phpunit/phpunit": "^9.5"
     }

@@ -243,8 +243,16 @@ if(!isset($module_name)){
           </li>          
           <?php } ?>
 
+            <?php if(in_array("safeguards", json_decode($getUser->permission) ?? [])){?>
+                <li class="nav-item">
+                    <a class="nav-link <?php if($module_name == "safeguards") echo "active";?>" aria-current="safeguards" href="<?php echo $base_url; ?>/admin/safeguards">
+                        <i class="bi bi-shield-slash fs-5"></i>
+                        Safeguards (Beta)
+                    </a>
+                </li>
+            <?php } ?>
 
-          <?php if(in_array("badwords", json_decode($getUser->permission) ?? [])){?>
+            <?php if(in_array("badwords", json_decode($getUser->permission) ?? [])){?>
           <li class="nav-item">
             <a class="nav-link <?php if($module_name == "badwords") echo "active";?>" aria-current="badwords" href="<?php echo $base_url; ?>/admin/badwords">
               <i class="bi bi-shield-slash fs-5"></i>
