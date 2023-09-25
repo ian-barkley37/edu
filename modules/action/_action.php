@@ -56,7 +56,7 @@ if (isset($_POST['action'])) {
         unset($_SESSION['form_email']);
         unset($_SESSION['form_password']);
         unset( $_SESSION['form_school_name']);
-        
+
         $lastInsertId = $customers->getLastInsertId();
         $checkUserData = $customers->get($lastInsertId);
 

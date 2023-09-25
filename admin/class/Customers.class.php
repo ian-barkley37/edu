@@ -11,6 +11,7 @@ class Customers extends Action{
         SELECT 
           c.id, 
           c.name, 
+          c.school_name, 
           c.status, 
           c.created_at, 
           c.credits, 
