@@ -106,6 +106,30 @@ $single_payment_method = count(array_filter($payment_methods)) === 1;
 
 
     <div class="row">
+
+        <div class="col-lg-4 mb-5 ">
+        <div class="card mb-5 mb-lg-0 h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="card-price-thumb"><img alt="EduGPT for Schools" title="EduGPT for Schools" src="https://edugpt.com/public_uploads/65121417a5296.png" onerror="this.src='https://edugpt.com/img/coin-placeholder.png'"></div>
+                <h5 class="card-title text-muted text-uppercase text-center">EduGPT for Schools</h5>
+                <h6 class="card-price text-center">Contact for Pricing</h6>
+                <hr>
+                <ul>
+                    <li>Customizable Teacher-trained Bots</li><li>Full Moderation and Watermarking</li><li>Student - AI Tutors</li><li>Configurable to School Standards</li><li>Detailed Reporting and Analytics </li><li>Unlimited Credits</li>              </ul>
+
+                <div class="package-display-prompts-vip">
+                    <div class="package-wrapper-prompt">
+                    </div>
+                </div>
+
+                <div class="d-grid mt-auto">
+                    <a  class="btn btn-primary text-uppercase " href="mailto:ibarkley@edugpt.com?subject=Edugpt%20Pricing%20Inquiry">Contact For Pricing</a>
+
+                </div>
+            </div>
+        </div>
+        </div>
+
       <?php 
       foreach ($getCreditsPacks as $showCreditsPack){
       ?>
