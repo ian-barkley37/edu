@@ -37,7 +37,12 @@ if (isset($_REQUEST['action']) && $_REQUEST['action'] == "edit") {
 				          <label for="floatingInputName">Name</label>
 				        </div>	   			    	
 					    </div>
-
+                          <div class="col-md-4">
+                              <div class="form-floating mb-3">
+                                  <input name="school_name" type="text" class="form-control" id="floatingInputName" placeholder="School name" value="<?php if(isset($edit) && $edit){echo ($get->school_name ?? '');} ?>">
+                                  <label for="floatingInputName">School Name</label>
+                              </div>
+                          </div>
 					    <div class="col-md-4">
 				        <div class="form-floating mb-3">
 				          <input name="email" type="email" class="form-control" id="floatingInputEmail" placeholder="E-mail" value="<?php if(isset($edit) && $edit){echo ($get->email ?? '');} ?>" required>

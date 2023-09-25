@@ -14,7 +14,7 @@ require_once(__DIR__."/../../helpers/message-session.php");
         <table class="table table-striped border data-table align-middle">
           <thead>
             <tr>
-              <th scope="col">Name</th>
+              <th scope="col">Name</th><th scope="col">School</th>
               <th scope="col">E-mail</th>
               <th scope="col">Messages</th>
               <th scope="col">Threads</th>
@@ -29,6 +29,7 @@ require_once(__DIR__."/../../helpers/message-session.php");
             <?php foreach ($get as $show) {?>
             <tr data-id="<?php echo $show->id; ?>">
               <td><?php echo $show->name; ?></td>
+                <td><?php echo $show->school_name; ?></td>
               <?php if($config->demo_mode){?>
               <td><span class="badge bg-danger">Email will not be shown in demo mode</span></td>
               <?php }else{ ?>   
