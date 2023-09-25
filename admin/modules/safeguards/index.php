@@ -1,14 +1,17 @@
 <?php
+ini_set('display_errors', '1');
+ini_set('display_startup_errors', '1');
+error_reporting(E_ALL);
 use Edugpt\PlagiarismDetector\PlagiarismFinder;
 
-$module_name = "badwords";
+$module_name = "safeguards";
 $use_save_absolute = true;
 $use_codemirror = true;
 require_once(__DIR__."/../../inc/restrict.php");
 require_once(__DIR__."/../../inc/includes.php");
 require_once(__DIR__."/../../inc/header.php");
 require_once(__DIR__."/../../helpers/render-header-module.php");
-renderLanguageSection("<i class='bi bi-shield-slash fs-3'></i> Plagiarism Demo", $module_name, "");
+renderLanguageSection("<i class='bi bi-shield-slash fs-3'></i> Safeguards  Beta", $module_name, "");
 require_once(__DIR__."/../../helpers/message-session.php");
 
 if(!empty($_POST['original'])) {
@@ -29,7 +32,10 @@ if(!empty($_POST['original'])) {
     }
 </style>
   <div>
-    <form action="/admin/plagiarism" method="post" novalidate enctype="multipart/form-data">
+
+      <p>Early beta on our tooling for detecting if text was generated on our platform.</p><br>
+
+    <form method="post" novalidate enctype="multipart/form-data">
 
       <fieldset class="border rounded-2 p-3 mb-4">
         <legend><h5>Example Text</h5></legend>
@@ -38,9 +44,11 @@ if(!empty($_POST['original'])) {
           <div class="col-md-12">
             <textarea name="original" class="form-control" style="height:200px" placeholder="some text or paragraph"><?php echo $_POST['original']; ?></textarea>
           </div>
+
             <div class="col-md-12">
            <?php if($text) : ?>
-        <?php echo $text; ?>
+               <h1>Regenerated Output</h1>
+        <div class="form-control"><?php echo $text; ?></div>
         <?php endif; ?>
             </div>
 

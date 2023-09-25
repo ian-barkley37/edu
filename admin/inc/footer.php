@@ -110,6 +110,7 @@
     }
   });
 
+  $('[data-toggle="tooltip"]').tooltip();
 
   $('#openKCFinder').click(function(event) {
     event.preventDefault();
