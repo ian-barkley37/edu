@@ -35,10 +35,10 @@
   <?php require_once("styles.php");?>
 </head>
 
-<body class="<?php 
+<body class="<?php
   if(isset($config->force_dark_mode) && $config->force_dark_mode) echo 'dark-mode ';
-  if(isset($mobile_bg) && $mobile_bg) echo 'mobile-body '; 
-  if((isset($bg_white) && $bg_white) || (isset($embed_chat) && $embed_chat)) echo 'bg-white'; 
+  if(isset($mobile_bg) && $mobile_bg) echo 'mobile-body ';
+  if((isset($bg_white) && $bg_white) || (isset($embed_chat) && $embed_chat)) echo 'bg-white';
 ?>">
 
 
@@ -67,7 +67,7 @@
               </div>
               <div class="offcanvas-body">
                 <ul class="navbar-nav primary-menu">
-                  <?php 
+                  <?php
                   $getMenuHeader = $menus->getListPosition("Header");
                   foreach ($getMenuHeader as $showMenuHeader) {?>
                   <li class="nav-item"><a class="nav-link nav-link-effect" href="<?php echo $showMenuHeader->slug; ?>"><?php echo $showMenuHeader->name; ?></a></li>
@@ -75,7 +75,7 @@
                   <?php if(!$isLogged){?>
                   <li class="nav-item">
                     <a class="nav-link btn btn-sign-up" href="<?php echo $base_url; ?>/sign-up"><i class="bi bi-box-arrow-in-right fs-5"></i> <?php echo $lang['sign_up']; ?></a>
-                  </li>                                
+                  </li>
                   <li class="nav-item">
                     <a class="nav-link btn btn-sign-in" href="<?php echo $base_url; ?>/sign-in"><i class="bi bi-person-circle fs-5"></i> <?php echo $lang['sign_in']; ?></a>
                   </li>
@@ -92,12 +92,11 @@
             </div>
           </nav>
 
-          <?php if(isset($config->allow_dark_mode) && $config->allow_dark_mode){ ?>
+          <?php if(isset($config->allow_dark_mode) && $config->allow_dark_mode && $hellisfrozenover  ){ ?>
           <div class="theme-icon" id="toggle-button">
-              <i class="bi bi-sun fs-4" id="theme-icon"></i>            
+              <i class="bi bi-sun fs-4" id="theme-icon"></i>
           </div>
           <?php } ?>
-
         </div>
       </div>
     </div>
