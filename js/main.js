@@ -59,7 +59,6 @@
 	async function fetchLoadData(AI_ID) {
 
 		let AIPath = "/php/json.php?action=prompt&id="+AI_ID+"&v=" + randomNumber;
-
 		try {
 			const promptResponse = await fetch(AIPath);
 
@@ -89,8 +88,8 @@
 				await fetchLanguageData();
 				fetchLoadData(AI_ID);
 			}else{
-				console.log("❌"+error);	  	
-			}	
+				console.log("❌"+error);
+			}
 		}
 	}
 
@@ -186,36 +185,36 @@
 		checkShareButtonDisplay();
 	}
 
-	var configAllowedTags = { 
-		ALLOWED_TAGS: ['a'], 
-		ALLOWED_ATTR: ['href'] 
+	var configAllowedTags = {
+		ALLOWED_TAGS: ['a'],
+		ALLOWED_ATTR: ['href']
 	};
 
 const escapeHtml = (str) => {
 	  str = str.replace(/↵↵.*?\./gs, '');
-	
+
 	  // Replace URLs with clickable links, image tags, or YouTube iframes as appropriate
 	  str = str.replace(/(https?:\/\/[^\s]+)|(www\.[^\s]+)\./g, function(match) {
 		let url = match.startsWith('www.') ? 'https://' + match : match;
-	
+
 		url = decodeURIComponent(url);
-	
+
 		url = url.replace(/(\s|<).*$/, '');
-	
+
 		if (url.endsWith('.pn')) {
 		  url = url + 'g';
 		} else if (url.endsWith('.jp')) {
 		  url = url + 'g';
 		}
-	
+
 		const isImage = /\.(jpg|jpeg|png|gif|bmp|svg)(\?.*)?$/i.test(url);
-	
+
 		const isYouTube = /(youtu\.be\/[a-zA-Z0-9_-]{11})|(youtube\.com\/watch\?v=[a-zA-Z0-9_-]{11})/.test(url);
-	
+
 		if (isYouTube) {
 		  let videoIdMatch = url.match(/(?:youtu\.be\/|watch\?v=)([a-zA-Z0-9_-]{11})/);
 		  let videoId = videoIdMatch ? videoIdMatch[1] : null;
-	
+
 		  return ` <p><iframe width="450" height="253" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></p> `;
 		} else if (isImage) {
 		  const destinationWebsite = "https://mspgpt.com/sponsors";
@@ -234,25 +233,25 @@ const escapeHtml = (str) => {
 		  `;
 		}
 	  });
-	
+
 	  // Remove the stream &lt;span class="get-stream"&gt;
 	  str = str.replace(/&lt;span\s+class="get-stream"&gt;/g, "");
-	
+
 	  // Remove the closing tag </span>
 	  str = str.replace(/&lt;\/span&gt;/g, "");
-	
+
 	  // Replace the chunk ```code``` with <pre><code>code</code></pre>
 	  str = str.replace(/```(\w+)?([\s\S]*?)```/g, '<pre><code>$2</code><button class="copy-code" onclick="copyCode(this)"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> <span class="label-copy-code">'+lang.copy_code1+'</span></button></pre>').replace(/(\d+\.\s)/g, "<strong>$1</strong>").replace(/(^[A-Za-z\s]+:)/gm, "<strong>$1</strong>");
-	
+
 	 // Create the configuration for DOMPurify
 	   const configAllowedTags = {
 		 ALLOWED_TAGS: ['a', 'iframe', 'img', 'p', 'button', 'svg', 'path', 'rect', 'span', 'pre', 'code', 'strong'],
 		 ALLOWED_ATTR: ['href', 'src', 'width', 'height', 'alt', 'frameborder', 'allow', 'target', 'rel', 'style', 'onclick', 'stroke', 'fill', 'stroke-width', 'viewBox', 'stroke-linecap', 'stroke-linejoin', 'class', 'height', 'width', 'xmlns', 'd', 'rx', 'ry', 'x', 'y']
 	   };
-	 
+
 	   // Sanitize HTML with DOMPurify
 	   str = DOMPurify.sanitize(str, configAllowedTags);
-	
+
 	  return str;
 	};
 
@@ -260,7 +259,7 @@ const escapeHtml = (str) => {
 	function currentDate(){
 		const timestamp = new Date();
 		return timestamp.toLocaleString();
-	}	
+	}
 
 	function copyText(button){
 	    const div = button.closest('.message-container');
@@ -353,20 +352,22 @@ const escapeHtml = (str) => {
 
 		//Disable chat input
 	function disableChat(){
+		$("#chat-animation").addClass("animate");
 		$(".character-typing").css('visibility','visible')
 		$(".character-typing").css('display','flex');
 		$(".character-typing span").html(AI.name);
 		$(".btn-send-chat,#chat").attr("disabled",true);
 		$(".btn-send-chat").hide();
-		$(".btn-cancel-chat").show();				
-	}	
+		$(".btn-cancel-chat").show();
+	}
 
 		//Enable chat input
 	function enableChat(){
+		$("#chat-animation").removeClass("animate");
 		$(".character-typing").css('visibility','hidden')
 		$(".btn-send-chat,#chat").attr("disabled",false);
 		$(".btn-send-chat").show();
-		$(".btn-cancel-chat").hide();				
+		$(".btn-cancel-chat").hide();
 		var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 		if(!isMobile) {
 			setTimeout(function() {
@@ -379,7 +380,7 @@ const escapeHtml = (str) => {
 		//Main function of GPT-3 chat API
 	async function getResponse(prompt) {
 
-		
+
 			//Tone
 		if ($("#selectTone").val() != "") {
 			prompt += "↵↵ Please write in " + $("#selectTone").val() + " tone.";
@@ -437,11 +438,11 @@ const escapeHtml = (str) => {
 
 
 			$(`.chat_${randomID} .chat-audio`).hide();
-			scrollChatBottom();			
+			scrollChatBottom();
 		} catch (e) {
 			toastr.error(`Error creating SSE: ${e}`);
 		}
-	}	
+	}
 
 	function streamChat(source, randomID) {
 		let fullPrompt = "";
@@ -465,7 +466,7 @@ const escapeHtml = (str) => {
 					$(`.chat_${randomID} .chat-audio`).fadeIn('slow');
 					enableChat();
 					scrollChatBottom();
-					updateSessionChat(AI.slug)       
+					updateSessionChat(AI.slug)
 
 					if(!use_text_stream){
 						$(`.${randomID}`).append(fullPrompt);
@@ -490,7 +491,7 @@ const escapeHtml = (str) => {
 					enableChat();
 					$('.conversation-thread.thread-ai:last').remove();
 					return false;
-				}					
+				}
 				else {
 					try {
 						tokens = JSON.parse(data);
@@ -540,17 +541,17 @@ const escapeHtml = (str) => {
 	function generateUniqueID(prefix = 'id_') {
 		const timestamp = Date.now();
 		return `${prefix}${timestamp}`;
-	}	
+	}
 
 	const formatSpecialCharactersRealTime = (str) => {
 		const parser = new DOMParser();
 		const decoded = parser.parseFromString(`<!doctype html><body>${str}`, 'text/html').body.textContent;
 		return decoded;
-	};			
+	};
 
 
 	function backToTop(){
-		window.scrollTo({ top: 0, behavior: 'smooth' });			
+		window.scrollTo({ top: 0, behavior: 'smooth' });
 	}
 
 
@@ -612,7 +613,7 @@ const escapeHtml = (str) => {
 			arrow.removeClass('arrow-up').addClass('arrow-down');
 			$(".col-options-input .form-floating").hide();
 		}
-	});	
+	});
 
 
 		// Define the key for the localStorage storage item
@@ -636,7 +637,7 @@ const escapeHtml = (str) => {
 
 		  // Store the new display state of the div in localStorage
 		localStorage.setItem(localStorageKey, displayState);
-	});	
+	});
 
 	$(document).on("click", ".chat-audio", function() {
 	    var $this = $(this);
@@ -678,14 +679,14 @@ const escapeHtml = (str) => {
 
 	function cancelSpeechSynthesis(){
 		window.speechSynthesis.cancel();
-	}		
+	}
 
 
 	function doSpeechSynthesis(longText, chatResponse) {
 
 		$("span.chat-response-highlight").each(function() {
 			$(this).replaceWith($(this).text());
-		});	
+		});
 
 		longText = cleanString(longText);
 
@@ -762,7 +763,7 @@ const escapeHtml = (str) => {
 	}
 
 	window.speechSynthesis.onvoiceschanged = function() {
-		getTextToSpeechVoices();  
+		getTextToSpeechVoices();
 	};
 
 	function displayVoices(){
@@ -776,7 +777,7 @@ const escapeHtml = (str) => {
 				lang: voice.lang
 			};
 			array_voices.push(voiceObj);
-		});			
+		});
 	}
 
 
@@ -989,10 +990,10 @@ const escapeHtml = (str) => {
 		if (categoryForm) {
 			categoryForm.addEventListener('submit', function(e) {
 	      e.preventDefault(); // Impede o envio do formulário padrão
-	      
+
 	      var selectElement = document.getElementById('categoryAI');
 	      var selectedValue = selectElement.value;
-	      
+
 	      if (selectedValue !== '') {
 	      	window.location.href = selectedValue;
 	      }
@@ -1066,7 +1067,7 @@ const escapeHtml = (str) => {
 
 
 		scrollChatBottom();
-		$("#chat").val("");	
+		$("#chat").val("");
 
 		const data = {
 			ai_id: AI.id,
@@ -1090,7 +1091,7 @@ const escapeHtml = (str) => {
 					$(".image_ia_"+imageID).append(`<div class="image-ia"><img onerror="this.src='img/no-image.svg'" src="${images[i].url}"></div>`)
 				}
 				const imageUrls = images.map(image => image.url);
-				scrollChatBottom();	
+				scrollChatBottom();
 				enableChat();
 				updateSessionChat(AI.slug);
 				updateCredits();
@@ -1099,7 +1100,7 @@ const escapeHtml = (str) => {
 				toastr.error("❌ "+data.message)
 				enableChat();
 			}
-		})			
+		})
 	}
 
 	//Adjust chat height
@@ -1156,7 +1157,7 @@ const escapeHtml = (str) => {
 				  window.scrollTo(0, document.body.scrollHeight);
 			    $('#chat').addClass('pulse-animation').delay(2000).queue(function() {
 			    $(this).removeClass('pulse-animation').dequeue();
-			  });				  
+			  });
 
 			});
 
@@ -1210,11 +1211,11 @@ const escapeHtml = (str) => {
 	    var shareDivCount = document.getElementsByClassName('conversation-thread').length;
 	    if(shareDivCount > 1){
 	        var element = document.getElementsByClassName("chat-action-buttons")[0];
-	        element.style.opacity = "1";       
+	        element.style.opacity = "1";
 	    }
 	}
 
-	//Check Cookies 
+	//Check Cookies
 	$(document).ready(function () {
 	    let cookieStatus = localStorage.getItem('cookies');
 	    if (cookieStatus === 'denied' || cookieStatus === null) {
@@ -1231,5 +1232,3 @@ const escapeHtml = (str) => {
 	        $("#cookie-banner").css("display", "none");
 	    });
 	});
-
-
