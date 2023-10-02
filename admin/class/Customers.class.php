@@ -78,6 +78,17 @@ class Customers extends Action{
         ");
     }
 
+    public function checkCustomerNeedingTopUp(int $hours = 48) {
+        return $this->query("SELECT * 
+        FROM customers
+        WHERE credits = 0 
+        AND (
+            credit_increased_at IS NULL 
+            OR TIMESTAMPDIFF(HOUR, credit_increased_at, NOW()) > $hours
+        );")->FetchAll();
+    }
+
+
     public function checkCustomerPackages($id_credit_pack, int $id_customer) {
         return $this->query("SELECT * FROM `customer_credits_packs` WHERE `id_customer` = $id_customer AND status='succeeded' AND id_credit_pack='$id_credit_pack'")->Fetch();
     }
@@ -102,5 +113,10 @@ class Customers extends Action{
 
     public function updatePasswordToken(?int $id, ?string $recovery_password_token) {
         return $this->query("UPDATE $this->table SET recovery_password_token = '$recovery_password_token' WHERE id=$id");
-    }   
+    }
+
+    public function increaseCreditsAndSetDate(?int $id, ?int $amount) {
+        // The NOW() function will set the current date and time for credit_increased_at
+        return $this->query("UPDATE $this->table SET credits = credits + $amount, credit_increased_at = NOW() WHERE id=$id");
+    }
 }
