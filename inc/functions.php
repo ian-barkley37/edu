@@ -143,26 +143,37 @@ function truncateText($text, $maxLength) {
 }
 
 function formatDate($date, $includeTime = false) {
-    // Bring the variable into the function scope
-    global $getDefaultLanguage;
+    try {
+        // Bring the variable into the function scope
+        global $getDefaultLanguage;
 
-    // Define the language
-    $lang = $getDefaultLanguage->lang;
-    // Create a DateTime object from the input date
-    $dateTime = new DateTime($date);
+        // If the global variable isn't set, throw an exception
+        if (!isset($getDefaultLanguage) || !isset($getDefaultLanguage->lang)) {
+            throw new Exception("Default language is not properly set.");
+        }
 
-    // Format the date
-    if ($includeTime) {
-        // create a DateTimeFormatter
-        $formatter = new IntlDateFormatter($lang,IntlDateFormatter::LONG,IntlDateFormatter::LONG);
-        $formattedDate = $formatter->format($dateTime);
-    } else {
-        $formatter = new IntlDateFormatter($lang,IntlDateFormatter::LONG,IntlDateFormatter::NONE);
-        $formattedDate = $formatter->format($dateTime);
+        // Define the language
+        $lang = $getDefaultLanguage->lang;
+
+        // Create a DateTime object from the input date
+        $dateTime = new DateTime($date);
+
+        // Decide time style based on the $includeTime flag
+        $timeStyle = $includeTime ? IntlDateFormatter::LONG : IntlDateFormatter::NONE;
+
+        // Create a DateTimeFormatter
+        $formatter = new IntlDateFormatter($lang, IntlDateFormatter::LONG, $timeStyle);
+
+        // Format the date and return
+        return $formatter->format($dateTime);
+
+    } catch (Throwable $e) {
+        // Log or handle the error based on your application's requirements
+       // error_log($e->getMessage()); // This is just an example; adapt as needed
+        return $date; // or return a default/fallback value, or re-throw the exception if you want it to be handled upstream
     }
-
-    return $formattedDate;
 }
+
 
 function createSitemapEntry($url, $lastmod = null, $priority = 0.5) {
     $sitemapEntry = "<url>\n";
