@@ -20,15 +20,28 @@ foreach($customersNeedingTopUp as $customerToUpdate) {
     try {
         $customersModel->increaseCreditsAndSetDate($customerToUpdate->id, 20000);
 
-        $smtp_fields = array(
-            'subject' => "We've Topped Up Your Credits!",
-            'email' => $customerToUpdate->email,
-            'type' => 'credit_top_up',
-            'recipient_name' => $customerToUpdate->name,
-            'number_credits' => $credits
-        );
+        if(empty($customersModel->credit_increased_at)) {
+            $smtp_fields = array(
+                'subject' => "We've Topped Up Your Credits!",
+                'email' => $customerToUpdate->email,
+                'type' => 'credit_top_up',
+                'recipient_name' => $customerToUpdate->name,
+                'number_credits' => $credits
+            );
 
-        $welcome_email_body = getEmailBody('credit_top_up');
+            $welcome_email_body = getEmailBody('credit_top_up');
+        } else {
+
+            $smtp_fields = array(
+                'subject' => "We've Topped Up Your Credits Again!",
+                'email' => $customerToUpdate->email,
+                'type' => 'credit_top_up_second_time',
+                'recipient_name' => $customerToUpdate->name,
+                'number_credits' => $credits
+            );
+
+            $welcome_email_body = getEmailBody('credit_top_up_second_time');
+        }
 
         $smtp_fields['content'] = $welcome_email_body;
         $emailSent = sendEmail($smtp_fields);
