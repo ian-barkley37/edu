@@ -82,7 +82,11 @@
     </div>
   </div>
   <?php } ?>
-
+    <script>
+        $(document).ready(function(){
+            $('#createClassModal').modal();
+        });
+    </script>
 
 </body>
 </html>
