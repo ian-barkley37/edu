@@ -90,6 +90,20 @@ if (isset($_POST['action'])) {
 
           }
 
+          try {
+              $referrals = new Referrals();
+              $inviteCode = $referrals->getInviteCode();
+              if (!empty($inviteCode)) {
+                  $referredId =  $checkUserData->id;  // Get the last inserted customer ID
+                  if (!$referrals->awardReferralCredits($inviteCode, $referredId)) {
+                      // Handle any issues with awarding credits here
+                  }
+              }
+          } catch(Throwable $e) {
+
+          }
+
+
  
           if(isset($_SESSION['buy_credit_id']) && !empty($_SESSION['buy_credit_id'])){
             redirect($base_url.'/recharge-credits/'.$_SESSION['buy_credit_id']."?payment_method=".$_SESSION['payment_method'], '', 'success');
