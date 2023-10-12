@@ -58,7 +58,7 @@ $inviteCode = $referrals->encodeHashid($_SESSION['id_customer']);
                         </div>
 
                         <!-- Badge Gift (displayed only if $getReferrals is greater than 1) -->
-                        <?php if ($getReferrals > 1): ?>
+                        <?php if (count($getReferrals) > 1): ?>
                             <div class="col-1 col-md-1 text-center">
                                 <img src="/public_uploads/badge_gift.png" width="45" height="50" alt="Gift Badge" >
                             </div>
