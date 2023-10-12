@@ -127,10 +127,10 @@ class Referrals extends Action {
         $this->addReferral($referrerId, $referredId);
 
         // Increase credits for the referrer.
-        $referrerSuccess = $customers->increaseCreditsAndSetDate($referrerId, 20000);
+        $referrerSuccess = $customers->increaseCreditsAndSetDate($referrerId, 60000);
 
         // Increase credits for the referred customer.
-        $referredSuccess = $customers->increaseCreditsAndSetDate($referredId, 20000);
+        $referredSuccess = $customers->increaseCreditsAndSetDate($referredId, 60000);
 
         return $referrerSuccess && $referredSuccess;
     }

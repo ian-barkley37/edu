@@ -120,29 +120,4 @@ class Customers extends Action{
         return $this->query("UPDATE $this->table SET credits = credits + $amount, credit_increased_at = NOW() WHERE id=$id");
     }
 
-
-    /**
-     * Award credits to both the referrer and the referred customer.
-     *
-     * @param string $inviteCode The hashed invite code.
-     * @param int $referredId The ID of the referred customer.
-     * @return bool True if successful, false otherwise.
-     */
-    public function awardReferralCredits(string $inviteCode, int $referredId): bool {
-        $customers = new Customers();  // Create an instance of the Customers class.
-        $referrerId = $this->decodeHashid($inviteCode);  // Decode the invite code to get referrer's ID.
-
-        if (!$referrerId || $referrerId == $referredId) {
-            // Return false if referrer is not found or if referrer and referred are the same person.
-            return false;
-        }
-
-        // Increase credits for the referrer.
-        $referrerSuccess = $customers->increaseCreditsAndSetDate($referrerId, 20000);
-
-        // Increase credits for the referred customer.
-        $referredSuccess = $customers->increaseCreditsAndSetDate($referredId, 20000);
-
-        return $referrerSuccess && $referredSuccess;
-    }
 }
