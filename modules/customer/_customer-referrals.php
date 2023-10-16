@@ -7,8 +7,8 @@ require_once("../../inc/includes.php");
 
 $referrals = new Referrals();
 
-define('META_TITLE', 'My Invitese');
-define('META_DESCRIPTION', 'my accepted invites');
+define('META_TITLE', 'My Invites');
+define('META_DESCRIPTION', 'My Accepted Invites');
 require_once("../../inc/header.php");
 $getCustomer = $customers->getCustomer($_SESSION['id_customer']);
 if($getCustomer->id){
