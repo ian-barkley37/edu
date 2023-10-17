@@ -59,6 +59,11 @@ $html = str_replace('{{title}}', $data['title'], $html);
 $html = str_replace('{{title}}', 'Welcome to eduGPT.com', $html);
 }
 
+
+    if(!empty($data['invite_token'])) {
+        $html = str_replace('{{invite_token}}', $data['invite_token'], $html);
+    }
+
 return $html;
 }
 

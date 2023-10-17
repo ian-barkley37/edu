@@ -36,7 +36,7 @@ $inviteCode = $referrals->encodeHashid($_SESSION['id_customer']);
                         </div>
                         <div class="col-md-8">
                             <div class="input-group mb-3">
-                                <input type="text" class="form-control" id="referralLink" value="https://edugpt.com/?invite=<?php echo $inviteCode; ?>" readonly>
+                                <input type="text" class="form-control" id="referralLink" value="https://edugpt.com/sign-up?invite=<?php echo $inviteCode; ?>" readonly>
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary" type="button" id="copyButton">Copy</button>
                                 </div>
