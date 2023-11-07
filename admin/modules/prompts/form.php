@@ -17,12 +17,12 @@ if (isset($_REQUEST['action']) && $_REQUEST['action'] == "edit") {
 	}, (array) $get);
 	$get = (object) $get;
 
-    
+
     $getCategoriesByIdPrompt = $prompts_categories->getListByIdPrompt($get->id);
     foreach ($getCategoriesByIdPrompt as $showCategories) {
         $categoriesArray[] = $showCategories->id_category;
     }
-    
+
     if (!$get) {
         header("location:".$base_url."/admin/".$module_name);
         die();
@@ -75,7 +75,7 @@ include(__DIR__."/models-info.php");
 					  </select>
 
 					  <button type="button" class="btn btn-primary" id="translateBtn"><i class="bi bi-translate"></i> Translate</button>
-					</div>					
+					</div>
 				</div>
 			</div>
 		</fieldset>
@@ -92,7 +92,7 @@ include(__DIR__."/models-info.php");
 							<input name="image" type="file" class="form-control" id="image" accept="image/*" onchange="loadPreviewImage(event, 'imagePreview')">
 							<img class="img-fluid" id="imagePreview" src="<?php echo !empty($get->image) ? $base_url . '/public_uploads/' . $get->image : '#'; ?>" onerror="this.src='https://placehold.co/640x700'">
 						</div>
-					</div>	
+					</div>
 
 				</div>
 				<div class="col-md-8 col-lg-9">
@@ -101,10 +101,10 @@ include(__DIR__."/models-info.php");
 
 						<div class="col-md-12">
 							<div class="form-check form-switch mb-3 custom-switch">
-								<input class="form-check-input" type="checkbox" id="floatingDisplayStatus" 
+								<input class="form-check-input" type="checkbox" id="floatingDisplayStatus"
 								<?php if (!isset($edit) || ($edit && ($get->status ?? 0) == 1)) { echo 'checked'; } ?>
 								onchange="updateSwitchValue('floatingDisplayStatus', 'hiddenDisplayStatus')">
-								<input type="hidden" name="status" id="hiddenDisplayStatus" 
+								<input type="hidden" name="status" id="hiddenDisplayStatus"
 								value="<?php echo (!isset($edit) || ($edit && $get->status == 1)) ? 1 : 0; ?>">
 								<label class="form-check-label" for="floatingDisplayStatus">Enable/Disabled in website</label>
 							</div>
@@ -115,15 +115,15 @@ include(__DIR__."/models-info.php");
 								<span tabindex="-1" class="bi bi-question-circle tool-tip-form-float" data-bs-toggle="tooltip" title="Name of the employee that will be displayed."></span>
 								<input name="name" type="text" class="form-control" id="floatingInputName" placeholder="AI Name" value="<?php if(isset($edit) && $edit){echo ($get->name ?? '');} ?>" required>
 								<label for="floatingInputName">AI Name</label>
-							</div>	   			    	
-						</div>					    
+							</div>
+						</div>
 
 						<div class="col-md-6">
 							<div class="form-floating mb-3">
 								<span tabindex="-1" class="bi bi-question-circle tool-tip-form-float" data-bs-toggle="tooltip" title="In which area is the AI an expert? (Example: Finance, Marketing, etc.)"></span>
 								<input name="expert" type="text" class="form-control" id="floatingExpert" placeholder="Expert" value="<?php if(isset($edit) && $edit){echo ($get->expert ?? '');} ?>" required>
 								<label for="floatingExpert">Expert in</label>
-							</div>		             			    	
+							</div>
 						</div>
 
 						<div class="col-md-6">
@@ -131,7 +131,7 @@ include(__DIR__."/models-info.php");
 								<span tabindex="-1" class="bi bi-question-circle tool-tip-form-float" data-bs-toggle="tooltip" title="The slug is the field that is inserted in the URL to identify a specific page, such as /chat/ai-name, where 'ai-name' is the slug that identifies the corresponding AI page."></span>
 								<input name="slug" type="text" class="form-control" id="floatingInputSlug" placeholder="Slug" value="<?php if(isset($edit) && $edit){echo ($get->slug ?? '');} ?>" required>
 								<label for="floatingInputSlug">Slug (URL)</label>
-							</div>		             			    	
+							</div>
 						</div>
 
 					</div>
@@ -164,7 +164,7 @@ include(__DIR__."/models-info.php");
 						<label for="floatingWelcomeMessage">Welcome Message</label>
 					</div>
 
-				</div>		    
+				</div>
 
 			</fieldset>
 
@@ -175,16 +175,16 @@ include(__DIR__."/models-info.php");
 				<div class="form-floating mb-3">
 					<select class="form-select select2" id="multiple-select-field" name="categories[]" data-placeholder="Categories" multiple>
 						<?php foreach ($getCategories as $showCategories) {?>
-							<option 
-							value="<?php echo $showCategories->id; ?>" 
+							<option
+							value="<?php echo $showCategories->id; ?>"
 							<?php echo in_array($showCategories->id, $categoriesArray) ? 'selected' : ''; ?>
 							>
 							<?php echo $showCategories->name; ?><?php echo $showCategories->status == '0' ? ' (Disabled)' : ''; ?>
 						</option>
 					<?php } ?>
 				</select>
-			</div>	
-			
+			</div>
+
 		</fieldset>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
@@ -193,7 +193,7 @@ include(__DIR__."/models-info.php");
 				<span tabindex="-1" class="bi bi-question-circle tool-tip-form-float" data-bs-toggle="tooltip" title="This is the most important field. Here, you should elaborate a prompt for the AI, defining who it will be, how it should behave, and respond to users."></span>
 				<textarea name="prompt" class="form-control text-area-custom-h" id="floatingPrompt" placeholder="Prompt" required><?php if(isset($edit) && $edit){echo ($get->prompt ?? '');} ?></textarea>
 				<label for="floatingPrompt">Prompt</label>
-			</div>				    
+			</div>
 		</fieldset>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
@@ -249,7 +249,7 @@ include(__DIR__."/models-info.php");
 								echo "<option value='$penalty' $selected>$penalty</option>";
 							}
 							?>
-						</select>					        
+						</select>
 						<label for="floatingPresencePenalty">Presence Penalty</label>
 					</div>
 				</div>
@@ -272,7 +272,7 @@ include(__DIR__."/models-info.php");
 
 			</div>
 
-		</fieldset>			
+		</fieldset>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
 			<legend><h5><i class="bi bi-cpu fs-5"></i> Model</h5></legend>
@@ -298,6 +298,8 @@ include(__DIR__."/models-info.php");
 								<option value="gpt-4-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-0613') { echo 'selected'; } ?>>gpt-4-0613</option>
 								<option value="gpt-4-32k" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-32k') { echo 'selected'; } ?>>gpt-4-32k</option>
 								<option value="gpt-4-32k-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-32k-0613') { echo 'selected'; } ?>>gpt-4-32k-0613</option>
+								<option value="gpt-4-1106-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-1106-preview') { echo 'selected'; } ?>>gpt-4-1106-preview</option>
+								<option value="gpt-4-vision-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-vision-preview) { echo 'selected'; } ?>>gpt-4-vision-preview</option>
 							</optgroup>
 							<optgroup label="Text Davinci">
 								<option value="text-davinci-003" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'text-davinci-003') { echo 'selected'; } ?>>text-davinci-003</option>
@@ -305,13 +307,13 @@ include(__DIR__."/models-info.php");
 						</select>
 						<label for="floatingAPIModel">API Model</label>
 					</div>
-				</div>			  				    				  				  
+				</div>
 				<div class="col-md-3">
 					<span data-bs-toggle="modal" data-bs-target="#modalModels" class="btn btn-outline-primary mt-2"><i class="bi bi-info-circle"></i> Model's info</span>
 				</div>
-				
+
 			</div>
-		</fieldset>	
+		</fieldset>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
 			<legend><h5>Text to Speech - Google</h5></legend>
@@ -329,16 +331,16 @@ include(__DIR__."/models-info.php");
 						<input name="google_voice" type="text" class="form-control" id="floatingGoogleVoice" placeholder="Google Voice" value="<?php if(isset($edit) && $edit){echo ($get->google_voice ?? '');} ?>">
 						<label for="floatingGoogleVoice">Google Voice Name</label>
 					</div>
-				</div>					    				  				  
-				
+				</div>
+
 				<div class="col-md-6">
 					<div class="form-floating mb-3">
 						<input name="google_voice_lang_code" type="text" class="form-control" id="floatingGoogleVoiceLangCode" placeholder="Google Voice Lang Code" value="<?php if(isset($edit) && $edit){echo ($get->google_voice_lang_code ?? '');} ?>">
 						<label for="floatingGoogleVoiceLangCode">Google Voice Lang Code</label>
-					</div>		
-				</div>					  		
+					</div>
+				</div>
 			</div>
-		</fieldset>	
+		</fieldset>
 
 
 		<fieldset class="border rounded-2 p-3 mb-4">
@@ -359,10 +361,10 @@ include(__DIR__."/models-info.php");
 						<input name="mic_speak_lang" type="text" class="form-control" id="floatingMicSpeakLang" placeholder="Microphone Speak Lang (Code)" value="<?php if(isset($edit) && $edit){echo ($get->mic_speak_lang ?? '');} ?>">
 						<label for="floatingMicSpeakLang">Microphone Speak Lang (Code)</label>
 					</div>
-				</div>					    				  				  
-				
+				</div>
+
 			</div>
-		</fieldset>	
+		</fieldset>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
 			<legend><h5>Chat options</h5></legend>
@@ -383,7 +385,7 @@ include(__DIR__."/models-info.php");
 						<input type="hidden" name="display_copy_btn" id="hiddenDisplayCopyBtn" value="<?php echo isset($edit) && $edit ? $get->display_copy_btn : 1; ?>">
 						<label class="form-check-label" for="floatingDisplayCopyBtn">Show copy chat button?</label>
 					</div>
-				</div>  
+				</div>
 
 				<div class="col-md-3">
 					<div class="form-check form-switch mb-3 custom-switch">
@@ -408,7 +410,7 @@ include(__DIR__."/models-info.php");
 						<input type="hidden" name="display_share" id="hiddenShareButton" value="<?php echo isset($edit) && $edit ? $get->display_share : 1; ?>">
 						<label class="form-check-label" for="floatingDisplayShareButton">Display Share Button</label>
 					</div>
-				</div>				
+				</div>
 
 
 		        <div class="col-md-3">
@@ -427,7 +429,7 @@ include(__DIR__."/models-info.php");
 		            </select>
 		            <label for="floatingArrayMessageHistory">Message array size</label>
 		          </div>
-		        </div>	
+		        </div>
 
 	            <div class="col-md-3">
 		            <div class="form-floating mb-3">
@@ -435,11 +437,11 @@ include(__DIR__."/models-info.php");
 		              <input name="array_message_limit_length" type="number" class="form-control" id="floatingArrayMessageLimit" placeholder="Message character truncation limit" value="<?php echo isset($edit) && $edit ? ($get->array_message_limit_length ?? 1) : 500; ?>">
 		              <label for="floatingArrayMessageLimit">Message character truncation limit</label>
 		            </div>
-	            </div>                  
+	            </div>
 
 
 			</div>
-		</fieldset>	
+		</fieldset>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
 			<legend><h5><i class="bi bi-globe fs-5"></i> Language output option</h5></legend>
@@ -521,7 +523,7 @@ include(__DIR__."/models-info.php");
 					</div>
 				</div>
 			</div>
-		</fieldset>	
+		</fieldset>
 
 		<?php if(isset($edit) && $edit){?>
 		<fieldset class="border rounded-2 p-3 mb-4">
@@ -536,7 +538,7 @@ include(__DIR__."/models-info.php");
 					</div>
 				</div>
 			</div>
-		</fieldset>	
+		</fieldset>
 		<?php } ?>
 
 		<fieldset class="border rounded-2 p-3 mb-4">
@@ -547,7 +549,7 @@ include(__DIR__."/models-info.php");
 		    <input class="form-check-input" type="checkbox" id="floatingDisplayUseDalle" <?php if (isset($get->use_dalle) && $get->use_dalle == 1) { echo 'checked'; } ?> onchange="updateSwitchValue('floatingDisplayUseDalle', 'hiddenDisplayUseDalle')">
 		    <input type="hidden" name="use_dalle" id="hiddenDisplayUseDalle" value="<?php echo isset($get->use_dalle) ? $get->use_dalle : 0; ?>">
 		    <label class="form-check-label" for="floatingDisplayUseDalle">Enable/Disable DALL-E</label>
-		  </div>        
+		  </div>
 		</div>
 
     	</fieldset>
@@ -567,7 +569,7 @@ include(__DIR__."/models-info.php");
 			<div class="row align-middle overflow-x-auto" style="max-height:420px">
 				<div class="col-md-12">
 					<div id="descriptionFields">
-						<?php 
+						<?php
 						if(isset($edit) && $edit){
 							$suggestionsArray = json_decode($get->suggestions);
 							if (empty($suggestionsArray)) {
@@ -581,9 +583,9 @@ include(__DIR__."/models-info.php");
 						}
 						?>
 					</div>
-				</div>	
+				</div>
 			</div>
-		</fieldset>						
+		</fieldset>
 
 <?php
 require_once(__DIR__."/../../inc/default-form-footer.php");

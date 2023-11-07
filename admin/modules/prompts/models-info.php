@@ -38,21 +38,21 @@
 							<td>Same capabilities as the standard gpt-3.5-turbo model but with 4 times the context.</td>
 							<td>16,384 tokens</td>
 							<td>Up to Sep 2021</td>
-						</tr> 
+						</tr>
 
 						<tr>
 							<td>gpt-3.5-turbo-0613</td>
 							<td>Snapshot of gpt-3.5-turbo from June 13th 2023 with function calling data. Unlike gpt-3.5-turbo, this model will not receive updates, and will be deprecated 3 months after a new version is released.	</td>
 							<td>4,096 tokens</td>
 							<td>Up to Sep 2021</td>
-						</tr> 
+						</tr>
 
 						<tr>
 							<td>gpt-3.5-turbo-16k-0613</td>
 							<td>Snapshot of gpt-3.5-turbo-16k from June 13th 2023. Unlike gpt-3.5-turbo-16k, this model will not receive updates, and will be deprecated 3 months after a new version is released.</td>
 							<td>16,384 tokens</td>
 							<td>Up to Sep 2021</td>
-						</tr> 
+						</tr>
 
 						<tr>
 							<td>gpt-4</td>
@@ -80,14 +80,27 @@
 							<td>Snapshot of gpt-4-32 from June 13th 2023. Unlike gpt-4-32k, this model will not receive updates, and will be deprecated 3 months after a new version is released.</td>
 							<td>32,768 tokens</td>
 							<td>Up to Sep 2021</td>
-						</tr> 								
+						</tr>
+						<tr>
+							<td>gpt-4-1106-preview</td>
+							<td>gpt-4-1106-preview</td>
+							<td>32,768 tokens</td>
+							<td>Up to nov 2023</td>
+						</tr>
+						<tr>
+							<td>gpt-4-vision-preview/td>
+							<td>gpt-4-vision-preview</td>
+							<td>32,768 tokens</td>
+							<td>Up to Nov 2023</td>
+						</tr>
+
 						<tr>
 							<td>text-davinci-003</td>
 							<td>Can do any language task with better quality, longer output, and consistent instruction-following than the curie, babbage, or ada models. Also supports some additional features such as inserting text.</td>
 							<td>4,097 tokens</td>
 							<td>Up to Sep 2021</td>
-						</tr>                
-						
+						</tr>
+
 					</tbody>
 				</table>
 
