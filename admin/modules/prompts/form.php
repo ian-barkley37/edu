@@ -299,7 +299,7 @@ include(__DIR__."/models-info.php");
 								<option value="gpt-4-32k" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-32k') { echo 'selected'; } ?>>gpt-4-32k</option>
 								<option value="gpt-4-32k-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-32k-0613') { echo 'selected'; } ?>>gpt-4-32k-0613</option>
 								<option value="gpt-4-1106-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-1106-preview') { echo 'selected'; } ?>>gpt-4-1106-preview</option>
-								<option value="gpt-4-vision-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-vision-preview) { echo 'selected'; } ?>>gpt-4-vision-preview</option>
+								<option value="gpt-4-vision-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-vision-preview') { echo 'selected'; } ?>>gpt-4-vision-preview</option>
 							</optgroup>
 							<optgroup label="Text Davinci">
 								<option value="text-davinci-003" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'text-davinci-003') { echo 'selected'; } ?>>text-davinci-003</option>
