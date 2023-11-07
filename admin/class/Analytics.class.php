@@ -104,4 +104,16 @@ class Analytics extends Action{
     }
 
 
+    public function countAssistantMessages() {
+        return $this->query("SELECT id FROM messages WHERE `role` = 'assistant'")->rowCount();
+    }
+
+    public function countAssistantMessagesLastDay() {
+        return $this->query("SELECT id FROM messages WHERE `role` = 'assistant' AND created_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)")->rowCount();
+    }
+
+    public function countAssistantMessagesLastWeek() {
+        return $this->query("SELECT id FROM messages WHERE `role` = 'assistant' AND created_at >= DATE_SUB(NOW(), INTERVAL 1 WEEK)")->rowCount();
+    }
+
 }

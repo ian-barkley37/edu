@@ -92,7 +92,7 @@
             </div>
           </nav>
 
-          <?php if(isset($config->allow_dark_mode) && $config->allow_dark_mode && $hellisfrozenover  ){ ?>
+          <?php if(isset($config->allow_dark_mode) && $config->allow_dark_mode && !empty($hellisfrozenover)  ){ ?>
           <div class="theme-icon" id="toggle-button">
               <i class="bi bi-sun fs-4" id="theme-icon"></i>
           </div>

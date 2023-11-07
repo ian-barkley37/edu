@@ -74,13 +74,16 @@ if (isset($_POST['action'])) {
             //SEND A WELCOME EMAIL TO THE CUSTOMERS
           if(!empty($_ENV['ENABLE_WELCOME_EMAIL'])) {
               try {
+                  $referralModal = new Referrals;
                   //NOT USING THE CONFIG TO SET THIS STUFF BECAUSE THAT
                   $smtp_fields = array(
                       'subject' => "Welcome to EduGPT",
                       'email' => $checkUserData->email,
                       'type' => 'user_welcome_email',
-                      'recipient_name' => $checkUserData->name
+                      'recipient_name' => $checkUserData->name,
+                      'invite_token' => $referralModal->encodeHashid($checkUserData->id),
                   );
+
                   $welcome_email_body = getEmailBody('user_welcome');
                   $smtp_fields['content'] = $welcome_email_body;
                   $emailSent = sendEmail($smtp_fields);
@@ -89,6 +92,20 @@ if (isset($_POST['action'])) {
               }
 
           }
+
+          try {
+              $referrals = new Referrals();
+              $inviteCode = $referrals->getInviteCode();
+              if (!empty($inviteCode)) {
+                  $referredId =  $checkUserData->id;  // Get the last inserted customer ID
+                  if (!$referrals->awardReferralCredits($inviteCode, $referredId)) {
+                      // Handle any issues with awarding credits here
+                  }
+              }
+          } catch(Throwable $e) {
+
+          }
+
 
  
           if(isset($_SESSION['buy_credit_id']) && !empty($_SESSION['buy_credit_id'])){

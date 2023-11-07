@@ -7,6 +7,9 @@ $countCustomers = $analytics->getByTable("customers")->rowCount();
 $countSales = $analytics->getByTable("customer_credits_packs")->rowCount();
 $countCategories = $analytics->getByTable("categories")->rowCount();
 $mostChatPrompts = $analytics->getMostChatPrompts(8);
+$countAssistantMessages = $analytics->countAssistantMessages();
+$countAssistantDay = $analytics->countAssistantMessagesLastDay();
+$countAssistantWeek = $analytics->countAssistantMessagesLastWeek();
 $get = $credits_packs->getList()->FetchAll();
 ?>
 
@@ -65,6 +68,20 @@ $get = $credits_packs->getList()->FetchAll();
 	        </div>
 	    </div>
 	</div>
+
+    <div class="col-md-6 col-lg-3 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="float-end">
+                    <i class="bi bi-chat-dots fs-3"></i>
+                </div>
+                <h5 class="text-muted fw-normal mt-0" title="Number of Categories">Assistant Chats</h5>
+                <h3 class="mt-3 mb-3"><?php echo $countAssistantMessages; ?></h3>
+                <span class="me-3">D: <?php echo $countAssistantDay; ?></span>
+                <span>W: <?php echo $countAssistantWeek; ?></span>
+            </div>
+        </div>
+    </div>
 
 	<div class="col-12 d-flex align-items-center mb-3">
 		<h5>Most popular prompts</h5> <a href="<?php echo $base_url."/admin/analytics?filterType=prompts"; ?>" class="badge bg-primary text-decoration-none ms-2"><i class="bi bi-search"></i> View All</a>

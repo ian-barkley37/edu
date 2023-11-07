@@ -4,7 +4,8 @@
         "stripe/stripe-php": "^10.12",
         "tecnickcom/tcpdf": "^6.6",
         "phpoffice/phpword": "^1.0",
-        "vlucas/phpdotenv": "^5.5"
+        "vlucas/phpdotenv": "^5.5",
+        "hashids/hashids": "^5.0"
     },
     "autoload": {
         "classmap": [
