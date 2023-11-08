@@ -8,7 +8,7 @@ $header = [
 
 $ai_id = "";
 $prompt = "";
-$model = "image-alpha-001";
+$model = "dalle-e-3";
 $num_images = (int) $config->dalle_generated_img_count;
 $size = $config->dalle_img_size;
 
@@ -148,7 +148,7 @@ if ($httpcode == 200) {
             "total_characters" => $total_characters,
             "saved" => false
         ];
-        
+
         // Subtract customer credit
         if ($userCredits > 0) {
             $customers->subtractCredits($_SESSION['id_customer'], $total_characters);
