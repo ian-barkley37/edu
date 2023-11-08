@@ -8,7 +8,7 @@ $header = [
 
 $ai_id = "";
 $prompt = "";
-$model = "dalle-e-3";
+$model = "dall-e-3";
 $num_images = (int) $config->dalle_generated_img_count;
 $size = $config->dalle_img_size;
 
