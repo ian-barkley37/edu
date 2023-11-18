@@ -1,0 +1,140 @@
+=============07/24/2023=============
+
+New Update:
+Discover the latest news at the link below:
+https://changelog.polartemplates.com/blog/aigency-new-update
+
+To update your model, follow the available guide here:
+https://documentation.polartemplates.com/aigency-update-guide
+
+If you are performing a new or clean installation, we recommend using the installation manual in PDF format, which is located in the downloaded files folder.
+
+=============06/26/2023=============
+The function updateThemeIcon at line 1041 has been corrected, 
+which was causing errors on the login and account creation pages.
+
+Modified files:
+/js/main.js
+=============06/26/2023=============
+
+- We have added new features to the administration panel that allow you to hide or set a default value for the default language, voice tone, and writing mode of the prompt.
+- You can now also enjoy the dark mode in our application.
+- We have fixed a bug in the menu for the Arabic language, ensuring proper support for right-to-left (RTL) writing.
+
+- We would like to inform you that the recent update requires a modification to the database, 
+as new fields have been added to the "prompt" table. We recommend executing the following SQL query in your database to add the extra fields:
+
+ALTER TABLE prompts
+ADD COLUMN display_prompts_output int(11) DEFAULT '1',
+ADD COLUMN display_prompts_tone int(11) DEFAULT '1',
+ADD COLUMN display_prompts_writing int(11) DEFAULT '1',
+ADD COLUMN id_prompts_output_default int(11),
+ADD COLUMN id_prompts_tone_default int(11),
+ADD COLUMN id_prompts_writing_default int(11);
+
+Changed files:
+/js/main.js
+/style/dark-mode.css
+/style/app.css
+/style/bootstrap.rtl.min.css
+/inc/header.php
+/inc/footer.php
+/modules/customer/download-chat.php
+/_chat.php
+/admin/modules/prompts/form.php
+/admin/class/Prompts.class.php
+
+=============06/13/2023=============
+- The following new models have been added:
+
+gpt-3.5-turbo-16k-0613: It has the same capabilities as the standard gpt-3.5-turbo model but with 4 times the context.
+gpt-3.5-turbo-0613
+gpt-4-0613
+gpt-4-32k
+gpt-4-32k-0613
+
+update only one file:
+admin/modules/prompts/form.php
+
+=============06/05/2023=============
+- DALL-E has been added to Aigency SAAS (Now it's possible to save images in conversation threads, as well as configure the credit usage for images in the settings menu).
+- Now, the images do not expire and are stored in the public_html folder.
+- Settings in api.php to prevent maximum token errors per response.
+- bugs fix
+
+Please note that this update requires adding a new field to the "settings" table. 
+To perform this modification, please execute the following query in your database:
+
+ALTER TABLE `settings`
+ADD COLUMN `dalle_spend_credits` int(11) DEFAULT 10 AFTER `dalle_generated_img_count`;
+
+ALTER TABLE `messages`
+ADD COLUMN `dall_e_array` text COLLATE utf8mb4_unicode_ci DEFAULT NULL AFTER `saved`;
+
+
+admin/class/Messages.class.php
+admin/js/app.js
+admin/style/app.css
+admin/modules/settings/index.php
+admin/modules/customer/messages-json.php
+admin/modules/languages/form.php (Added new translation field to "Alert messages or system errors" section)
+js/main.js
+php/api.php
+php/dall-e-2.php
+modules/customer/_customer-panel.php
+modules/customer/chat-session.php
+style/app.css
+_chat.php
+
+Attention: Before performing any updates, it is highly recommended to back up your data. 
+We are not responsible for any potential data loss during the update process. 
+The responsibility for the update lies entirely with you.
+
+=============06/02/2023=============
+The collation of the database table has been changed to 'utf8mb4_unicode_ci' to prevent issues with languages such as Polish, Chinese, and others that have special characters.
+File changed: js/main.js
+The main.js file has been modified to fix microphone permission issues (line) 478.
+
+=============================05/30/2023=============================
+Change in the SQL database table "pages": the "content" field has been modified to "longtext".
+
+Addition of a translation field in the user panel (Last Chat).
+
+Modified files:
+modules/customers/_customer-account.php
+modules/action/_action.php
+admin/modules/languages/form.php
+admin/class/Action.class.php
+inc/functions.php
+
+=============================05/30/2023=============================
+Bug fix in mobile menu, in inc/header.php file
+Bug fix for showing name in _chat.php file
+Bug fix in inc/footer.php (Analytics tag)
+
+Change made to the file below (Messages.class.php), to ensure compatibility with different versions of mysql
+- admin\class\Messages.class.php
+
+=============================05/29/2023=============================
+The following files have been modified:
+
+/admin/class/Prompts.class
+/inc/footer.php
+/js/main.js
+/_chat.php
+/sql file
+The following changes have been made:
+
+A bug in the _chat.php page that was preventing the minimum and maximum character limits from functioning has been fixed.
+The logic for loading the AI in the footer.php file, along with the main.js file, has been modified to fix language-related bugs.
+In the sql file (only for users who haven't uploaded the database yet), the procedures have been removed. 
+This was causing some users to have difficulties importing the SQL because they didn't have super admins on their hosting platforms.
+=============================05/28/2023=============================
+- Added support with GPT4 template (You need to have a GPT 4 key to work)
+- Language reading bug fix
+- The files/js/main.js file of the SAAS model has been modified
+
+The files below have been modified
+modules\customer\_new-chat.php
+admin\modules\prompts\form.php
+php\api.php

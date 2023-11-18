@@ -1,43 +1,66 @@
-# Local Installation Guide
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-This guide will assist you in setting up a local environment for our project using the MAMP software stack, which encompasses MySQL, Apache, Mail, and PHP.
+<p align="center">
+<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
+<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+</p>
 
-## Prerequisites
+## About Laravel
 
-- **MAMP**: It is imperative to use MAMP, as the application is dependent on `.htaccess` for URL routing through Apache's `mod_rewrite`. While it's possible to set up with NGINX, it involves a more complex configuration process. For MacOS users, we recommend downloading and installing [MAMP PRO](https://www.mamp.info/en/mamp-pro/mac/) for a streamlined setup experience.
+Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
 
-## Setup Instructions
+- [Simple, fast routing engine](https://laravel.com/docs/routing).
+- [Powerful dependency injection container](https://laravel.com/docs/container).
+- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
+- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
+- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
+- [Robust background job processing](https://laravel.com/docs/queues).
+- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
 
-1. **Install MAMP** (macOS users):
+Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-   Download and install [MAMP PRO](https://www.mamp.info/en/mamp-pro/mac/) to facilitate the local server environment setup.
+## Learning Laravel
 
-2. **GitHub Repository Setup**:
+Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
 
-    - Download and install the [GitHub Desktop client](https://desktop.github.com/) to handle the repository cloning and manage your SSH keys seamlessly.
-    - Use GitHub Desktop to clone the necessary repository to your local system.
+You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
 
-   > Note: Leveraging GitHub Desktop simplifies the SSH key management for secure connections to your repository.
+If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
 
-3. **Domain Setup in MAMP**:
+## Laravel Sponsors
 
-    - Open MAMP and create a new domain.
-    - Set the document root to point to the directory where you cloned the GitHub repository.
+We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
 
-4. **Environment Variables**:
+### Premium Partners
 
-    - Create a `.env` file in the root directory of your project.
-    - Configure the environment variables to match your database setup, following the format below:
+- **[Vehikl](https://vehikl.com/)**
+- **[Tighten Co.](https://tighten.co)**
+- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
+- **[64 Robots](https://64robots.com)**
+- **[Cubet Techno Labs](https://cubettech.com)**
+- **[Cyber-Duck](https://cyber-duck.co.uk)**
+- **[Many](https://www.many.co.uk)**
+- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
+- **[DevSquad](https://devsquad.com)**
+- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
+- **[OP.GG](https://op.gg)**
+- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
+- **[Lendio](https://lendio.com)**
 
-   ```env
-   DB_HOST='localhost'
-   DB_USER='root'
-   DB_PASSWORD='root'
-   DB_NAME='edugpt'
-   ```
+## Contributing
 
-   > Note: MAMP local defaults to `root` for both the username and password. Adjust `DB_NAME` to the name you have chosen for your database.
+Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
 
-## Conclusion
+## Code of Conduct
 
-With the setup complete, you are now ready to work in the local environment for the project. The necessity for Apache due to the existing routing setup is covered by utilizing MAMP, aiding you in diving straight into coding without wrestling with server configurations. Happy coding!
+In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+
+## Security Vulnerabilities
+
+If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+
+## License
+
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
