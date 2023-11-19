@@ -21,16 +21,6 @@
     {{--  @include('styles') {{-- Assuming you have a Blade file for additional styles --}}
 </head>
 
-<body class="{{ $config->force_dark_mode ?? '' }} {{ $mobile_bg ?? '' }} {{ ($bg_white ?? false) || ($embed_chat ?? false) ? 'bg-white' : '' }}">
 
-@if($config->maintenance_mode && session('admin_id'))
-    <div class="maintenance-mode">{{ __('maintenance_mode') }}</div>
-@endif
-
-@unless(isset($no_header) && $no_header)
-    <header class="{{ $header_min ?? '' }}">
-        <!-- header content -->
-    </header>
-@endunless
 
 
