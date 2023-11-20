@@ -33,7 +33,11 @@ class ViewServiceProvider extends ServiceProvider
         });
         View::composer('*', function ($view) {
             $getTheme = Theme::first(); // Get the first row from the settings table
-            $view->with('getTheme', $getTheme);
+            $view->with('theme', $getTheme);
+        });
+        View::composer('*', function ($view) {
+            $getTheme = Theme::first(); // Get the first row from the settings table
+            $view->with('menus', new \App\Models\Menu());
         });
     }
 }
