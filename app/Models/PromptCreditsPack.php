@@ -8,6 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class PromptCreditsPack extends Model
 {
     use HasFactory;
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'prompts_credits_packs';
 
     public function getListByIdCreditPack(int $id_credits_pack)
     {

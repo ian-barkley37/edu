@@ -15,7 +15,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+
     }
 
     /**
@@ -25,9 +25,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $config = app('config');
+        $config = \App\Models\Setting::first(); // Get the first row from the settings table
         // Get AI prompts
-        $getPrompts = Prompt::orderBy('order', 'asc')->take($config->display_home_ai_number)->get();
+        $getPrompts = Prompt::orderBy('id', 'asc')->take($config->display_home_ai_number)->get();
 
         // Get categories
         $getCategories = Category::orderBy('name', 'asc')->get();

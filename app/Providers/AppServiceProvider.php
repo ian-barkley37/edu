@@ -12,10 +12,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        $this->app->singleton('config', function ($app) {
-            // You could fetch this data from a database or a config file
-            return $config = Setting::first();
-        });
+
     }
 
     /**

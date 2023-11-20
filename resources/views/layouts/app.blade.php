@@ -98,6 +98,7 @@
         <main class="py-4">
             @yield('content')
         </main>
-    </div>
-</body>
-</html>
+
+@include('_footer', [
+// Pass any variables required by the header here
+])

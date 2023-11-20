@@ -34,7 +34,11 @@ class ViewServiceProvider extends ServiceProvider
         View::composer('*', function ($view) {
             $getTheme = Theme::first(); // Get the first row from the settings table
             $view->with('theme', $getTheme);
+            $theme_skin = json_decode($getTheme->theme_options, true);
+            $view->with('theme_skin', $theme_skin);
         });
+
+
         View::composer('*', function ($view) {
             $getTheme = Theme::first(); // Get the first row from the settings table
             $view->with('menus', new \App\Models\Menu());

@@ -18,7 +18,7 @@
 
     <link rel="icon" type="image/x-icon" href="{{ $theme->image_fav ? asset('public_uploads/'.$theme->image_fav) : asset('favicon.ico') }}">
 
-    {{--  @include('styles') {{-- Assuming you have a Blade file for additional styles --}}
+    @include('_styles') {{-- Assuming you have a Blade file for additional styles --}}
 </head>
 
 

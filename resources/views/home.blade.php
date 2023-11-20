@@ -9,8 +9,8 @@
             <div class="row align-items-center">
                 <!-- Hero Text -->
                 <div class="col-lg-6 col-md-12">
-                    <h1>{{ __('messages.main_title') }}</h1>
-                    <p class="translate-sub-title">{{ __('messages.sub_title') }}</p>
+                    <h1>{!! __('messages.main_title') !!}</h1>
+                    <p class="translate-sub-title">{!! __('messages.sub_title') !!}</p>
                     <a href="#ai-team" class="btn btn-lg translate-button-header-cta">{{ __('messages.button_header_cta') }}</a>
                 </div>
                 <!-- Hero Image -->
@@ -52,7 +52,7 @@
 
                     <div class="col-lg-3 col-md-4 {{ $extraCardClass }}">
                         <div class="card-ai {{ $theme_skin['ai_card_style'] ?? '' }} d-grid">
-                            @include('vip_card', ['id' => $showPrompts->id])
+                            @include('components.vip_card', ['prompt' => $showPrompts])
                             <div class="card-ai-image">
                                 <a href="{{ url('/chat/'.$showPrompts->slug) }}">
                                     <img src="{{ $count < $showLimit ? asset('public_uploads/'.$showPrompts->image) : '' }}" data-src="{{ $count >= $showLimit ? asset('public_uploads/'.$showPrompts->image) : '' }}" loading="lazy" onerror="this.onerror=null;this.src='{{ asset('img/no-image.svg') }}'" alt="{{ $showPrompts->name }}" title="{{ $showPrompts->name }}">
@@ -108,7 +108,4 @@
         </div>
     </section>
     <!-- End of the AI Team Section -->
-
-
-
 @endsection
