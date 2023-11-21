@@ -9,6 +9,7 @@ class PromptCategory extends Model
 {
     use HasFactory;
 
+    protected $table = 'prompts_categories';
 
     public function getListByIdCategory(int $id_category)
     {
