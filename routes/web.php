@@ -16,6 +16,9 @@ use App\Http\Controllers\NotImplementedController;
 Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('/ai-team', [App\Http\Controllers\AITeamController::class, 'index']);
 Route::get('/ai-team/{slug}', [App\Http\Controllers\AITeamController::class, 'index']);
+Route::get('/pricing', [App\Http\Controllers\PricingController::class, 'index']);
+
+
 
     Route::get('/chat/{slug}', [NotImplementedController::class, 'show']);
     Route::get('/blog/posts/{slug}', [NotImplementedController::class, 'show']);
@@ -27,7 +30,7 @@ Route::get('/ai-team/{slug}', [App\Http\Controllers\AITeamController::class, 'in
     Route::get('/request-account', [NotImplementedController::class, 'show']);
     Route::get('/sign-in', [NotImplementedController::class, 'show']);
     Route::get('/sign-up', [NotImplementedController::class, 'show']);
-    Route::get('/pricing', [NotImplementedController::class, 'show']);
+
     Route::get('/reset-password', [NotImplementedController::class, 'show']);
     Route::get('/logout', [NotImplementedController::class, 'show']);
     Route::get('/action', [NotImplementedController::class, 'show']);
