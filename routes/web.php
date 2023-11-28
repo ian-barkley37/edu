@@ -17,13 +17,13 @@ Route::get('/', [App\Http\Controllers\HomeController::class, 'index'])->name('ho
 Route::get('/ai-team', [App\Http\Controllers\AITeamController::class, 'index']);
 Route::get('/ai-team/{slug}', [App\Http\Controllers\AITeamController::class, 'index']);
 Route::get('/pricing', [App\Http\Controllers\PricingController::class, 'index']);
+Route::get('/pages/{slug}', [App\Http\Controllers\PageController::class, 'show']);
 
 
 
     Route::get('/chat/{slug}', [NotImplementedController::class, 'show']);
     Route::get('/blog/posts/{slug}', [NotImplementedController::class, 'show']);
     Route::get('/blog/{slug}', [NotImplementedController::class, 'show']);
-    Route::get('/pages/{slug}', [NotImplementedController::class, 'show']);
 
     Route::get('/new-chat/{slug}', [NotImplementedController::class, 'show']);
     Route::get('/recharge-credits/{id}', [NotImplementedController::class, 'show']);
