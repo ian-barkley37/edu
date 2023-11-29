@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class CreditsPack extends Model
 {
+    use CrudTrait;
     // Define the table associated with the model
     protected $table = 'credits_packs';
 

@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use App\Models\PromptCategory;
@@ -8,6 +9,7 @@ use DB; // Use the DB facade for raw queries
 
 class Category extends Model
 {
+    use CrudTrait;
     use HasFactory;
 
     protected $table = 'categories'; // Explicitly defining the table name is optional if it follows Laravel's naming convention

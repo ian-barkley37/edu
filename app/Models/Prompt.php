@@ -2,11 +2,13 @@
 
 namespace App\Models;
 
+use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Prompt extends Model
 {
+    use CrudTrait;
     use HasFactory;
 
     protected $table = 'prompts'; // Define the table if it's not the plural form of the model name

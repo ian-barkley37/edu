@@ -74,7 +74,7 @@
                                                 <a class="nav-link btn btn-sign-in" href="{{ url('/panel') }}"><i class="bi bi-person-circle fs-5"></i> {{ __('my_panel') }}</a>
                                             </li>
                                             @if (!$config->free_mode)
-                                                <a class="text-decoration-none" href="{{ url('/panel') }}"><span class="my-credits">{{ __('my_credits') }}: {{ number_format($userCredits, 0, '.', ',') }}</span></a>
+                                                <a class="text-decoration-none" href="{{ url('/panel') }}"><span class="my-credits">{{ __('my_credits') }}: {{ number_format(Auth::user()->credits, 0, '.', ',') }}</span></a>
                                             @endif
                                         @endif
                                     </ul>
