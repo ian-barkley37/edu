@@ -49,6 +49,15 @@ class User extends Authenticatable
 
 
     /**
+     * The schools that the user belongs to.
+     * $user->schools()->attach($schoolId)
+     */
+    public function schools()
+    {
+        return $this->belongsToMany(School::class);
+    }
+
+    /**
      * Retrieve a list of users with the given order and limit.
      *
      * @param string|null $order

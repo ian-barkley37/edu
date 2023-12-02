@@ -19,28 +19,32 @@ Route::get('/ai-team/{slug}', [App\Http\Controllers\AITeamController::class, 'in
 Route::get('/pricing', [App\Http\Controllers\PricingController::class, 'index']);
 Route::get('/pages/{slug}', [App\Http\Controllers\PageController::class, 'show']);
 
+Route::get('/panel', [App\Http\Controllers\PanelController::class, 'index'])->name('panel.index')->middleware('auth');
+Route::get('/panel', [App\Http\Controllers\PanelController::class, 'index'])->name('panel.index')->middleware('auth');
+Route::get('/panel/view-chats/{slug}', [App\Http\Controllers\PanelController::class, 'viewChats'])->name('panel.view-chats')->middleware('auth');
+Route::get('/panel/my-invites', [App\Http\Controllers\PanelController::class, 'myInvites'])->name('panel.my-invites')->middleware('auth');
+Route::get('/panel/my-account', [App\Http\Controllers\PanelController::class, 'myAccount'])->name('panel.my-account')->middleware('auth');
+Route::get('/panel/my-purchases', [App\Http\Controllers\PanelController::class, 'myPurchases'])->name('panel.my-purchases')->middleware('auth');
+Route::get('/panel/my-purchases/{id_order}', [App\Http\Controllers\PanelController::class, 'purchaseDetails'])->name('panel.purchase-details')->middleware('auth');
+Route::get('/panel/checkout-complete', [App\Http\Controllers\PanelController::class, 'checkoutComplete'])->name('panel.checkout-complete')->middleware('auth');
+Route::get('/chat/{slug}', [App\Http\Controllers\ChatController::class, 'show'])->name('chat.show');
+
+Route::get('/new-chat/{slug}', [NotImplementedController::class, 'show']);
 
 
-    Route::get('/chat/{slug}', [NotImplementedController::class, 'show']);
+
+
     Route::get('/blog/posts/{slug}', [NotImplementedController::class, 'show']);
     Route::get('/blog/{slug}', [NotImplementedController::class, 'show']);
 
-    Route::get('/new-chat/{slug}', [NotImplementedController::class, 'show']);
     Route::get('/recharge-credits/{id}', [NotImplementedController::class, 'show']);
     Route::get('/request-account', [NotImplementedController::class, 'show']);
-    Route::get('/sign-in', [NotImplementedController::class, 'show']);
+
     Route::get('/sign-up', [NotImplementedController::class, 'show']);
 
-    Route::get('/reset-password', [NotImplementedController::class, 'show']);
-    Route::get('/logout', [NotImplementedController::class, 'show']);
+
     Route::get('/action', [NotImplementedController::class, 'show']);
-    Route::get('/panel/view-chats/{slug}', [NotImplementedController::class, 'show']);
-    Route::get('/panel', [NotImplementedController::class, 'show']);
-    Route::get('/panel/my-invites', [NotImplementedController::class, 'show']);
-    Route::get('/panel/my-account', [NotImplementedController::class, 'show']);
-    Route::get('/panel/my-purchases', [NotImplementedController::class, 'show']);
-    Route::get('/panel/my-purchases/{id_order}', [NotImplementedController::class, 'show']);
-    Route::get('/panel/checkout-complete', [NotImplementedController::class, 'show']);
+
     Route::get('/download-chat/{ai}/{thread}', [NotImplementedController::class, 'show']);
 
     // 404 - Not Found

@@ -9,10 +9,6 @@
 @endif
 
 <div id="app">
-@can('Manage Prompts')
-<h1> PERMISSIONS ARE WORKING</h1>
-@endcan
-
 @unless(isset($no_header) && $no_header)
         <header @isset($header_min) class="header-min" @endisset>
             <div class="container">
