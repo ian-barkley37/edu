@@ -15,7 +15,7 @@ return new class extends Migration
 
         Schema::create('class_user', function (Blueprint $table) {
             $table->foreignId('school_class_id')->constrained()->onDelete('cascade');
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('user_id');
             $table->primary(['school_class_id', 'user_id']);
             // Add other fields as necessary
         });

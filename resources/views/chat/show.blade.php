@@ -29,4 +29,12 @@
             {{-- ... Your chat logic and layout here ... --}}
         </div>
     </section>
+
+    <script>
+    window.Echo.channel('chat')
+        .listen('MessageSent', (e) => {
+            console.log(e.message);
+            // You can update the DOM here to display the new message
+        });
+</script>
 @endsection
