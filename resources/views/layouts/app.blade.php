@@ -8,7 +8,12 @@
     <div class="maintenance-mode">{{ __('maintenance_mode') }}</div>
 @endif
 
-<div id="app">
+<div id="app"
+@if(!empty($threadId))
+data-thread-id="{{ $threadId }}"
+@endif
+
+>
 @unless(isset($no_header) && $no_header)
         <header @isset($header_min) class="header-min" @endisset>
             <div class="container">

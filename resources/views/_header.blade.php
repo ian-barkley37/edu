@@ -23,11 +23,8 @@
         user: @json(auth()->user())
     };
     </script>
-    
-    <script src="//{{ request()->getHost() }}:6001/socket.io/socket.io.js"></script>
 
     <link rel="icon" type="image/x-icon" href="{{ $theme->image_fav ? asset('public_uploads/'.$theme->image_fav) : asset('favicon.ico') }}">
-
     @include('_styles') {{-- Assuming you have a Blade file for additional styles --}}
 </head>
 
