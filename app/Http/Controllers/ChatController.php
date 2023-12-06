@@ -8,6 +8,19 @@ use App\Models\Message;
 
 class ChatController extends Controller
 {
+
+
+    public function __construct()
+    {
+        // This will apply the auth middleware to all methods in this controller
+        $this->middleware('auth');
+
+        // If you want to apply the auth middleware only to specific methods, use:
+        // $this->middleware('auth')->only(['methodName1', 'methodName2']);
+        // Or, to exclude specific methods, use:
+        // $this->middleware('auth')->except(['methodName1', 'methodName2']);
+    }
+
     /**
      * Show the chat interface for a given AI bot.
      *
@@ -43,11 +56,23 @@ class ChatController extends Controller
         return $messages;
     }
 
-    public function sendMessage(Request $request)
+    public function sendMessage(Request $request, $threadid)
     {
-        var_dump($request->all());
-        die();
-        return ['status' => 'Message Sent!'];
+        // Access route parameter
+        $threadId = $threadid; // Or simply use $threadid directly
+
+        $prompt = Message::getByThread($threadId)
+                           ->with('prompt')
+                           ->firstOrFail()->prompt;
+
+        // Access posted data
+        $postData = $request->all();
+
+        // next we want to store the message that the users posted to the db OR amybe bundle it with the chat response.
+
+        // next we want to call the chat bot api to get the response.
+
+
     }
 
 }
