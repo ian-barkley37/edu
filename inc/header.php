@@ -33,6 +33,10 @@
   <link itemprop="thumbnailUrl" href="<?php echo $base_url; ?>/img/thumb.jpg">
   <link rel="icon" type="image/x-icon" href="<?php echo ($getTheme->image_fav) ? $base_url.'/public_uploads/'.$getTheme->image_fav : $base_url.'/favicon.ico'; ?>">
   <?php require_once("styles.php");?>
+
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <script type="text/javascript">window.onload = function() { Calendly.initBadgeWidget({ url: 'https://calendly.com/edugpt/school-consultation', text: 'Book a Consultation', color: '#ab63b3', textColor: '#ffffff', branding: undefined }); }</script>
 </head>
 
 <body class="<?php
