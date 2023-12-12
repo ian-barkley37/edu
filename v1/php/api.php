@@ -34,36 +34,36 @@ function check_credits($isLogged, $userCredits, $config) {
                     die();
                 }
             }
-        }            
+        }
     } else {
         //credits are over
         if($userCredits <= 0){
             if(!$checkEmbed->allow_embed_chat){
-                if(!$config->free_mode){            
+                if(!$config->free_mode){
                     echo 'data: {"error": "[NO_CREDIT]"}' . PHP_EOL;
                     die();
                 }
-            }            
-        }    
+            }
+        }
     }
 }
 
 function remove_duplicate_messages($messages) {
     $temp_array = array();
     $unique_messages = array();
-    
+
     foreach ($messages as $key => $message) {
         $role = $message['role'];
         $content = $message['content'];
-        
+
         $keyString = $role . $content;
-        
+
         if (!isset($temp_array[$keyString])) {
             $temp_array[$keyString] = true;
             $unique_messages[] = $message;
         }
     }
-    
+
     return $unique_messages;
 }
 
@@ -270,7 +270,7 @@ if ($response === false) {
                 if (isset($response_data["choices"][0]["delta"]["content"])) {
                     $total_characters += mb_strlen($response_data["choices"][0]["delta"]["content"]);
                     $assistant_response .= $response_data["choices"][0]["delta"]["content"];
-                } elseif (isset($response_data["choices"][0]["text"])) { 
+                } elseif (isset($response_data["choices"][0]["text"])) {
                     $total_characters += mb_strlen($response_data["choices"][0]["text"]);
                     $assistant_response .= $response_data["choices"][0]["text"];
                 }
@@ -296,7 +296,7 @@ if ($response === false) {
     }else{
         if (isset($_SESSION['message_count'])) {
             $_SESSION['message_count']++;
-        }        
+        }
         unset($_SESSION["history"]);
     }
 }

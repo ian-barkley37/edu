@@ -32,3 +32,5 @@ window.Echo = new Echo({
      enabledTransports: ['ws', 'wss'],
      cluster:import.meta.env.VITE_PUSHER_APP_CLUSTER,//added this line
 });
+
+

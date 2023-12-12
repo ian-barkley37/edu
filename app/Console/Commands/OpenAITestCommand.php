@@ -3,6 +3,9 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use OpenAI\Laravel\Facades\OpenAI;
+use App\Models\Prompt;
+use App\Models\Message;
+use App\Services\OpenAIService;
 
 class OpenAITestCommand extends Command
 {
@@ -25,6 +28,36 @@ class OpenAITestCommand extends Command
         //    'max_tokens' => 150, // Example value
         //]);
 
+
+        $prompt = Message::getByThread($threadID)
+        ->with('prompt')
+        ->firstOrFail()->prompt;
+
+
+        $openAIService = (new OpenAIService);
+
+        $messages = $openAIService->prepareChatMessages($threadID);
+
+
+        $messages['user'] = 'THis is the test message';
+
+
+       $result =  $openAIService->sendPrepairedMessage($prompt,$messages );
+
+
+
+       var_dump($result);
+       var_dump($result->choices);
+       var_dump($result->choices[0]->message->content);  die;
+
+
+
+
+
+
+
+
+
         $result = OpenAI::chat()->create([
             'model' => 'gpt-3.5-turbo',
             'messages' => [
@@ -35,7 +68,7 @@ class OpenAITestCommand extends Command
         echo $result->choices[0]->message->content; // Hello! How can I assist you today?
 
 
-    }
+    //}
         // Additional logic as needed...
     }
 }

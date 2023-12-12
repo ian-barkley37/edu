@@ -11,10 +11,10 @@
                 <ul>
                 @foreach($otherChats as $chat)
                 <li>
-                    <a href="{{ url('/chat/' . $chat->prompt->slug. '/'. $chat->id_thread) }}" class="list-group-item list-group-item-action">
-                        {{ $chat->prompt->name }} <!-- Adjust according to your data structure -->
-                    </a>
-</li>
+                <a href="{{ route('chat.thread', ['slug' => $chat->prompt->slug, 'thread' => $chat->id_thread]) }}" class="list-group-item list-group-item-action">
+                    {{ $chat->prompt->name }}
+                </a>
+
                 @endforeach
 </ul>
             </div>

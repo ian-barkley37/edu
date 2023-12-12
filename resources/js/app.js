@@ -20,7 +20,7 @@ const app = createApp({
     data() {
         return {
             messages: [],
-            threadId: 'thread_64bdfc83df5c96.90250341' // Define threadId here
+            threadId: '' // Define threadId here
         };
     },
     methods: {
@@ -30,7 +30,7 @@ const app = createApp({
             });
         },
         addMessage(message) {
-            this.messages.push(message);
+            //this.messages.push(message);
             axios.post(`/messages/${this.threadId}`, message).then(response => {
                 console.log(response.data);
             });
@@ -43,11 +43,27 @@ const app = createApp({
         this.threadId = document.getElementById('app').dataset.threadId;
 
         this.fetchMessages();
+
+        window.Echo.private('chat')
+            .listen('MessageSent', (e) => {
+                console.log('MessageSent');
+                console.log(e.message.content);
+
+                console.log(this.messages[0]);
+                this.messages = [...this.messages,
+                   e.message
+                ];
+            });
+
     },
 });
 
+
+
+
 app.component('chat-messages', ChatMessages);
 app.component('chat-form', ChatForm);
+
 
 
 //import ExampleComponent from './components/ExampleComponent.vue';

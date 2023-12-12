@@ -11,6 +11,30 @@ class Message extends Model
 {
     use HasFactory;
 
+    /**
+     * Indicates if the model should be timestamped.
+     *
+     * @var bool
+     */
+    public $timestamps = true;
+
+    /**
+     * The name of the "updated at" column.
+     *
+     * @var string|null
+     */
+    const UPDATED_AT = null;
+
+
+     /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'id_message', 'id_thread', 'id_customer', 'id_prompt', 'role',
+        'content', 'item_order', 'total_characters', 'saved', 'dall_e_array'
+    ];
 
     public function scopeGetByThread($query, ?string $thread_id)
     {
@@ -86,6 +110,17 @@ class Message extends Model
             ->get();
     }
 
+    /**
+     * Get the maximum item order for a given thread.
+     *
+     * @param int $idThread The ID of the thread.
+     * @return int|null The maximum item order or null if no records are found.
+     */
+    public static function getMaxItemOrderForThread($idThread)
+    {
+        return self::where('id_thread', $idThread)
+                   ->max('item_order');
+    }
 
 
     public static function getPromptByIdUser(?int $id_customer) {
@@ -109,6 +144,29 @@ class Message extends Model
             ->orderByDesc('last_created_at')
             ->get();
     }
+
+    /**
+     * Get the latest message for each role in a specific thread.
+     *
+     * @param string $threadId
+     * @return \Illuminate\Support\Collection
+     */
+    public static function getLatestMessagesByRole($threadId)
+    {
+        return self::from('messages as m')
+            ->joinSub(
+                self::selectRaw('MAX(id) as latest_id, role')
+                ->where('id_thread', $threadId)
+                ->groupBy('role'),
+                'latest_messages',
+                function ($join) {
+                    $join->on('m.id', '=', 'latest_messages.latest_id');
+                }
+            )
+            ->where('m.id_thread', $threadId)
+            ->get();
+    }
+
 
     public static function getThreadByIdUserAndPrompt(?int $id_customer, ?int $id_prompt) {
         $maxMessages = DB::table('messages')

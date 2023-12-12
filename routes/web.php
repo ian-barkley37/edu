@@ -27,9 +27,10 @@ Route::get('/panel/my-account', [App\Http\Controllers\PanelController::class, 'm
 Route::get('/panel/my-purchases', [App\Http\Controllers\PanelController::class, 'myPurchases'])->name('panel.my-purchases')->middleware('auth');
 Route::get('/panel/my-purchases/{id_order}', [App\Http\Controllers\PanelController::class, 'purchaseDetails'])->name('panel.purchase-details')->middleware('auth');
 Route::get('/panel/checkout-complete', [App\Http\Controllers\PanelController::class, 'checkoutComplete'])->name('panel.checkout-complete')->middleware('auth');
+
 Route::get('/chat/{slug}', [App\Http\Controllers\ChatController::class, 'show'])->name('chat.show');
 
-Route::get('/chat/{slug}/{$thread}', [App\Http\Controllers\ChatController::class, 'show'])->name('chat.show');
+Route::get('/chat/{slug}/{thread}', [App\Http\Controllers\ChatController::class, 'thread'])->name('chat.thread');
 
 Route::get('/messages/{threadid}', [App\Http\Controllers\ChatController::class, 'fetchMessages']);
 Route::post('/messages/{threadid}', [App\Http\Controllers\ChatController::class, 'sendMessage']);
@@ -62,5 +63,5 @@ Route::get('/new-chat/{slug}', [NotImplementedController::class, 'show']);
 
 
 Auth::routes();
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('auth_home');
 

@@ -18,7 +18,7 @@ class MigrateCustomersToUsers extends Command
         $this->info('Starting migration of customers to users...');
 
         try {
-            DB::beginTransaction();
+           // DB::beginTransaction();
 
             // Retrieve all customers
             $customers = Customer::all();
@@ -26,10 +26,12 @@ class MigrateCustomersToUsers extends Command
             foreach ($customers as $customer) {
                 // Map customer properties to user properties
                 $userData = [
+                    'id' => $customer->id,
                     'name' => $customer->name,
                     'email' => $customer->email,
                     'password' => $customer->password, // Ensure this is hashed appropriately
                     'recovery_password_token' => $customer->recovery_password_token,
+                    'status' => $customer->status ?? 0,
                     'credits' => $customer->credits,
                     'school_name' => $customer->school_name,
                     'credit_increased_at' => $customer->credit_increased_at,
@@ -42,10 +44,10 @@ class MigrateCustomersToUsers extends Command
                 User::updateOrCreate(['email' => $customer->email], $userData);
             }
 
-            DB::commit();
+          //  DB::commit();
             $this->info('Migration completed successfully!');
         } catch (Exception $e) {
-            DB::rollBack();
+        //    DB::rollBack();
             $this->error('Migration failed: ' . $e->getMessage());
         }
     }
