@@ -50,25 +50,17 @@ const app = createApp({
                 console.log(e.message.content);
 
                 console.log(this.messages[0]);
-                this.messages = [...this.messages,
-                   e.message
-                ];
+                this.messages.push(e.message);
             });
 
     },
 });
 
-
-
-
 app.component('chat-messages', ChatMessages);
 app.component('chat-form', ChatForm);
 
-
-
 //import ExampleComponent from './components/ExampleComponent.vue';
 //app.component('example-component', ExampleComponent);
-
 
 /**
  * The following block of code may be used to automatically register your
