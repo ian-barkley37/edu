@@ -1,4 +1,4 @@
-    <?php 
+    <?php
     if (isset($_SESSION['action'])) {
         unset($_SESSION['action']);
     }
@@ -17,7 +17,7 @@
                     <div class="col-lg-3 offset-lg-1 col-md-6">
                         <h5><?php echo $lang['footer_title_col1']; ?></h5>
                         <ul class="list-unstyled text-muted">
-                            <?php 
+                            <?php
                             $getMenu = $menus->getListPosition("Footer Col1");
                             foreach ($getMenu as $showMenu) {?>
                                 <li>
@@ -25,14 +25,14 @@
                                         <?php echo $showMenu->name; ?>
                                     </a>
                                 </li>
-                            <?php } ?>                        
+                            <?php } ?>
                         </ul>
                     </div>
 
                     <div class="col-lg-3 col-md-6">
                         <h5><?php echo $lang['footer_title_col2']; ?></h5>
                         <ul class="list-unstyled text-muted">
-                            <?php 
+                            <?php
                             $getMenu = $menus->getListPosition("Footer Col2");
                             foreach ($getMenu as $showMenu) {?>
                                 <li>
@@ -40,9 +40,9 @@
                                         <?php echo $showMenu->name; ?>
                                     </a>
                                 </li>
-                            <?php } ?>                        
+                            <?php } ?>
                         </ul>
-                    </div>                
+                    </div>
                     <div class="col-lg-1 col-md-6 text-end">
                         <img onclick="backToTop();" src="<?php echo $base_url; ?>/img/icon-top.svg" alt="<?php echo $lang['back_to_top']; ?>" title="<?php echo $lang['back_to_top']; ?>">
                     </div>
@@ -67,8 +67,9 @@
     <?php } ?>
 
     <!-- Main script -->
+    <div id="plugins-container"></div>
     <script src="<?php echo $base_url; ?>/js/main.js?v<?php echo $config->js_version; ?>"></script>
-    <?php 
+    <?php
     require_once("footer-scripts.php");
     ?>
 
