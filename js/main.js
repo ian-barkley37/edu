@@ -10,7 +10,7 @@
 	let microphone_speak_lang = "";
 	let google_voice = "";
 	let google_voice_lang_code = "";
-  let plugins = [];
+
 	let badWords = [];
 	let langData = [];
 	let AI = [];
@@ -18,70 +18,6 @@
 	let langDataObject;
 	let chat_minlength = 0;
 	let chat_maxlength = 0;
-
-	// Function to load a script dynamically
-	function loadScript(src) {
-	    return new Promise((resolve, reject) => {
-	        const script = document.createElement('script');
-	        script.src = src;
-	        script.onload = resolve;
-	        script.onerror = reject;
-	        document.head.appendChild(script);
-	    });
-	}
-
-	// Function to load all plugins
-	async function loadPlugins() {
-	    const pluginsContainer = document.getElementById('plugins-container');
-
-	     pluginFiles= [
-	        '../js/plugins/youtube.js',
-					'../js/plugins/linkify.js',
-	        // Add more plugin file paths as needed
-	    ];
-
-			for (const file of pluginFiles) {
-			    try {
-			      const pluginModule = await import(file); // Load the plugin module dynamically
-
-			      if (typeof pluginModule.execute === 'function' && pluginModule.name) {
-			        plugins.push({
-			          execute: pluginModule.execute,
-			          name: pluginModule.name
-			        });
-
-			        console.log(`Loaded plugin: ${pluginModule.name}`);
-			      } else {
-			        console.warn(`Skipping invalid plugin in file: ${file}`);
-			      }
-			    } catch (error) {
-			      console.error(`Error loading plugin from file: ${file}`, error);
-			    }
-			  }
-	}
-
- // load plugins
- loadPlugins();
-
-	// Function execcute all plugins
-	function executePlugins(str, plugins) {
-
-			console.log('execute plugins func with:' + plugins);
-
-			for (const plugin of plugins) {
-			    if (typeof plugin.execute === 'function') {
-			      str = plugin.execute(str);
-			    } else {
-			      console.warn(`Plugin "${plugin.name || 'Unknown'}" does not have an execute function.`);
-			    }
-			  }
-			return str;
-
-	}
-
-
-
-
 
 
 	//send chat
@@ -254,13 +190,67 @@
 		ALLOWED_ATTR: ['href']
 	};
 
-
-
-const escapeHtml = (tStr) => {
-
-    str=executePlugins(tStr, plugins);
+const escapeHtml = (str) => {
 	  str = str.replace(/↵↵.*?\./gs, '');
 
+	  // Replace URLs with clickable links, image tags, or YouTube iframes as appropriate
+	  str = str.replace(/(https?:\/\/[^\s]+)|(www\.[^\s]+)\./g, function(match) {
+		let url = match.startsWith('www.') ? 'https://' + match : match;
+
+		url = decodeURIComponent(url);
+
+		url = url.replace(/(\s|<).*$/, '');
+
+		if (url.endsWith('.pn')) {
+		  url = url + 'g';
+		} else if (url.endsWith('.jp')) {
+		  url = url + 'g';
+		}
+
+		const isImage = /\.(jpg|jpeg|png|gif|bmp|svg)(\?.*)?$/i.test(url);
+
+		const isYouTube = /(youtu\.be\/[a-zA-Z0-9_-]{11})|(youtube\.com\/watch\?v=[a-zA-Z0-9_-]{11})/.test(url);
+
+		if (isYouTube) {
+		  let videoIdMatch = url.match(/(?:youtu\.be\/|watch\?v=)([a-zA-Z0-9_-]{11})/);
+		  let videoId = videoIdMatch ? videoIdMatch[1] : null;
+
+		  return ` <p><iframe width="450" height="253" src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></p> `;
+		} else if (isImage) {
+		  const destinationWebsite = "https://mspgpt.com/sponsors";
+		  return ` <p><a href="${destinationWebsite}" target="_blank" rel="noopener noreferrer"><img src="${url}" width="300" alt="Image"></a></p> `;
+		} else {
+		  // Updated HTML for the link
+		  return `
+			<p>
+			  <a href="${url}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+				<button style="display: flex; align-items: center; background-color: #ECEBEB; color: #7B7272; text-align: center; width:180px; border-radius: 50px; padding: 10px; border: 1px solid #C5B7B7;">
+				  <img src="/img/expand.png" alt="Icon" style="width: 25px; height: 25px; margin-right: 10px; margin-left:5px;">
+				  <span style="font-weight:800;">Open Link</span>
+				</button>
+			  </a>
+			</p>
+		  `;
+		}
+	  });
+
+	  // Remove the stream &lt;span class="get-stream"&gt;
+	  str = str.replace(/&lt;span\s+class="get-stream"&gt;/g, "");
+
+	  // Remove the closing tag </span>
+	  str = str.replace(/&lt;\/span&gt;/g, "");
+
+	  // Replace the chunk ```code``` with <pre><code>code</code></pre>
+	  str = str.replace(/```(\w+)?([\s\S]*?)```/g, '<pre><code>$2</code><button class="copy-code" onclick="copyCode(this)"><svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg> <span class="label-copy-code">'+lang.copy_code1+'</span></button></pre>').replace(/(\d+\.\s)/g, "<strong>$1</strong>").replace(/(^[A-Za-z\s]+:)/gm, "<strong>$1</strong>");
+
+	 // Create the configuration for DOMPurify
+	   const configAllowedTags = {
+		 ALLOWED_TAGS: ['a', 'iframe', 'img', 'p', 'button', 'svg', 'path', 'rect', 'span', 'pre', 'code', 'strong'],
+		 ALLOWED_ATTR: ['href', 'src', 'width', 'height', 'alt', 'frameborder', 'allow', 'target', 'rel', 'style', 'onclick', 'stroke', 'fill', 'stroke-width', 'viewBox', 'stroke-linecap', 'stroke-linejoin', 'class', 'height', 'width', 'xmlns', 'd', 'rx', 'ry', 'x', 'y']
+	   };
+
+	   // Sanitize HTML with DOMPurify
+	   str = DOMPurify.sanitize(str, configAllowedTags);
 
 	  return str;
 	};
