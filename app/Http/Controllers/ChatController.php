@@ -7,6 +7,7 @@ use App\Models\Prompt;
 use App\Models\Message;
 use App\Services\OpenAIService;
 use App\Events\MessageSent;
+use App\Jobs\AiChatMessageRequest;
 
 
 
@@ -141,40 +142,8 @@ class ChatController extends Controller
         broadcast(new MessageSent($user, $userMessageModel));
 
 
-       $result =  $openAIService->sendPrepairedMessage($prompt,$messages );
+        AiChatMessageRequest::dispatch($prompt, $messages, $threadid, $item_order, auth()->user());
 
-
-
-       if(!empty($result->choices[0]->message->content)) {
-        // OK WE GOT A MESSAGE BACK
-
-
-
-        $assistant_message = [
-            'id_message' => md5(microtime()),
-            'id_thread' => $threadid,
-            'id_customer' => auth()->id(),
-            'id_prompt' => $prompt->id,
-            'role' => 'assistant',
-            'content' => $result->choices[0]->message->content,
-            'item_order' => $item_order,
-            'total_characters' => 0,
-            'saved' => 1,
-            'dall_e_array' => null
-        ];
-
-                // Save user message
-
-
-
-        // Save assistant message
-        $assistantMessageModel = new Message($assistant_message);
-        $assistantMessageModel->save();
-
-        $assistantMessageModel->load('user', 'prompt');
-        broadcast(new MessageSent($user, $assistantMessageModel));
-
-       }
 
     }
 
