@@ -30,7 +30,7 @@ class Db {
                 $this->port = $_ENV['DB_PORT'];
             }
         } else {
-            require realpath(dirname(__FILE__)) . "/../config/production.php";
+            require realpath(dirname(__FILE__)) . "/../config/staging.php";
             $this->host = $host;
             $this->user = $user;
             $this->password = $password;
