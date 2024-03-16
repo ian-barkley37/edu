@@ -1,5 +1,5 @@
 <?php
-$host = 'localhost';
-$user = 'ofsaeefh_edugpt';
-$password = '100%IanBarkley!';
-$dbname = 'ofsaeefh_edugpt';
+$host = 'db-mysql-nyc3-66796-do-user-14653420-0.c.db.ondigitalocean.com';
+$user = 'doadmin';
+$password = 'AVNS_altcqtjS9S4VmTrAREC';
+$dbname = 'defaultdb';
