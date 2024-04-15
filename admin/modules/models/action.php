@@ -14,8 +14,8 @@ function handleAction($module_name, $action, $id = null) {
 
     switch ($action) {
         case 'add':
-            echo $max_item_order = $module_object->getMaxOrder()->max_order;
-            $_POST['item_order'] = $max_item_order+1;
+            //echo $max_item_order = $module_object->getMaxOrder()->max_order;
+            //$_POST['item_order'] = $max_item_order+1;
 
             print_r($_POST); die;
                     
