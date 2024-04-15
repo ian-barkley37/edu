@@ -1,4 +1,5 @@
 <?php 
+
 $module_name = "categories";
 require_once(__DIR__."/../../inc/restrict.php");
 require_once(__DIR__."/../../inc/includes.php");
@@ -27,7 +28,8 @@ function handleAction($module_name, $action, $id = null) {
             break;
     }
 
-    if ($message) {
+    if ($message) 
+    {
         $messageType = $result ? 'success' : 'error';
         redirect("/admin/{$module_name}", $message, $messageType, (isset($_POST['refer']) && $_POST['refer'] === 'ajax') ? true : false);
     }
@@ -36,7 +38,8 @@ function handleAction($module_name, $action, $id = null) {
 $action = $_POST['action'] ?? $_GET['action'] ?? null;
 $id = $_POST['id'] ?? $_GET['id'] ?? null;
 
-if ($action) {
+if ($action) 
+{
     handleAction($module_name, $action, $id);
 }
 ?>
