@@ -6,7 +6,7 @@ class Models extends Action{
 	}
 
     public function getList(?string $order = NULL, int $limit = 999999) {
-        return $this->query("SELECT * FROM $this->table ORDER BY item_order ASC LIMIT $limit");
+        return $this->query("SELECT * FROM $this->table ORDER BY id ASC LIMIT $limit");
     }
 
     /*public function getListFront() {
@@ -14,7 +14,7 @@ class Models extends Action{
     } */
     
     public function getMaxOrder() {
-        return $this->query("SELECT MAX(item_order) AS max_order FROM $this->table")->Fetch();
+        return $this->query("SELECT MAX(id) AS max_order FROM $this->table")->Fetch();
     }
 
     /*public function getListFrontLimit($limit) {
