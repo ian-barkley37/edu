@@ -81,6 +81,12 @@ if(!isset($module_name)){
               Prompts (AI)
             </a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link <?php if($module_name == "api_models") echo "active";?>" aria-current="api_models" href="<?php echo $base_url; ?>/admin/api_models">
+              <i class="bi bi-cpu fs-5"></i>
+              API Models
+            </a>
+          </li>
           <?php } ?>
 
           <?php if(in_array("categories", json_decode($getUser->permission) ?? [])){?>
