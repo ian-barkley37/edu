@@ -34,8 +34,8 @@ if (isset($_REQUEST['action']) && $_REQUEST['action'] == "edit") {
 
 						    <div class="col-md-12">
 					        <div class="form-floating mb-3">
-					          <input name="name" type="text" class="form-control" id="model_name" placeholder="model_name" value="" required>
-					          <label for="model_name">Name</label>
+					          <input name="model_name" type="text" class="form-control" id="model_name" value="" required>
+					          <label for="model_name">Model Name</label>
 					        </div>	   			    	
 						    </div>
 
