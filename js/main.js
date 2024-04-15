@@ -245,7 +245,7 @@ const escapeHtml = (str) => {
 
 	 // Create the configuration for DOMPurify
 	   const configAllowedTags = {
-		 ALLOWED_TAGS: ['a', 'iframe', 'img', 'p', 'button', 'svg', 'path', 'rect', 'span', 'pre', 'code', 'strong'],
+		 ALLOWED_TAGS: ['a', 'iframe', 'img', 'p', 'button', 'svg', 'path', 'rect', 'span', 'pre', 'code', 'strong', 'table', 'thead', 'tfoot', 'tbody', 'tr', 'th', 'td'],
 		 ALLOWED_ATTR: ['href', 'src', 'width', 'height', 'alt', 'frameborder', 'allow', 'target', 'rel', 'style', 'onclick', 'stroke', 'fill', 'stroke-width', 'viewBox', 'stroke-linecap', 'stroke-linejoin', 'class', 'height', 'width', 'xmlns', 'd', 'rx', 'ry', 'x', 'y']
 	   };
 
