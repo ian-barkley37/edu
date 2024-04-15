@@ -9,6 +9,8 @@ function handleAction($module_name, $action, $id = null) {
     $result = false;
     $message = '';
 
+    print_r($_POST); die;
+
     switch ($action) {
         case 'add':
             $max_item_order = $module_object->getMaxOrder()->max_order;
