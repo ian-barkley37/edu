@@ -35,6 +35,8 @@ $action = $_POST['action'] ?? $_GET['action'] ?? null;
 $id = $_POST['id'] ?? $_GET['id'] ?? null;
 
 if ($action) {
+    
+print_r($_POST); die;
     handleAction($module_name, $action, $id);
 }
 ?>
