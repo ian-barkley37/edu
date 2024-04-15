@@ -9,6 +9,7 @@ $dotenv = Dotenv\Dotenv::createImmutable(__DIR__.'/../../');
 $dotenv->safeLoad();
 
 $prompts = new Prompts();
+$models = new Models();
 $categories = new Categories();
 $customers = new Customers();
 $messages = new Messages();

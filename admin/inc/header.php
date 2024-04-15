@@ -82,7 +82,7 @@ if(!isset($module_name)){
             </a>
           </li>
           <li class="nav-item">
-            <a class="nav-link <?php if($module_name == "api_models") echo "active";?>" aria-current="api_models" href="<?php echo $base_url; ?>/admin/api_models">
+            <a class="nav-link <?php if($module_name == "models") echo "active";?>" aria-current="models" href="<?php echo $base_url; ?>/admin/models">
               <i class="bi bi-cpu fs-5"></i>
               API Models
             </a>
