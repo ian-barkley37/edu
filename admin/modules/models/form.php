@@ -24,7 +24,7 @@ if (isset($_REQUEST['action']) && $_REQUEST['action'] == "edit") {
       </div>
 
       <div>
-	      <form action="/admin/models/action" method="post" novalidate enctype="multipart/form-data" id="form">
+	      <form action="/admin/modules/models/action" method="post" novalidate enctype="multipart/form-data" id="form">
 				 <fieldset class="border rounded-2 p-3 mb-4">
 				    <legend><h5>Fill in the fields below:</h5></legend>
 
