@@ -9,12 +9,12 @@ function handleAction($module_name, $action, $id = null) {
     $result = false;
     $message = '';
 
-    echo $action.'---'.$module_name;
-    print_r($_POST); die;
+    //echo $action.'---'.$module_name;
+    //print_r($_POST); die;
 
     switch ($action) {
         case 'add':
-            $max_item_order = $module_object->getMaxOrder()->max_order;
+            echo $max_item_order = $module_object->getMaxOrder()->max_order;
             $_POST['item_order'] = $max_item_order+1;
 
             print_r($_POST); die;
