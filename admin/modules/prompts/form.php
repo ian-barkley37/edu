@@ -32,6 +32,7 @@ if (isset($_REQUEST['action']) && $_REQUEST['action'] == "edit") {
 $getPromptsOutput = $prompts_output->getList();
 $getPromptsTone = $prompts_tone->getList();
 $getPromptsWriting = $prompts_writing->getList();
+$models = $models->getList();
 
 function generateSuggestionsField($suggestions = null) {
 	$valueAttribute = $suggestions ? ' value="' . htmlspecialchars($suggestions) . '"' : '';
@@ -288,21 +289,22 @@ include(__DIR__."/models-info.php");
 					<div class="form-floating mb-3">
 						<select name="API_MODEL" class="form-control form-select" id="floatingAPIModel" required>
 							<optgroup label="GPT-3">
-								<option value="gpt-3.5-turbo" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-3.5-turbo') { echo 'selected'; } ?>>gpt-3.5-turbo</option>
-								<option value="gpt-3.5-turbo-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-3.5-turbo-0613') { echo 'selected'; } ?>>gpt-3.5-turbo-0613</option>
-								<option value="gpt-3.5-turbo-16k" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-3.5-turbo-16k') { echo 'selected'; } ?>>gpt-3.5-turbo-16k</option>
-								<option value="gpt-3.5-turbo-16k-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-3.5-turbo-16k-0613') { echo 'selected'; } ?>>gpt-3.5-turbo-16k-0613</option>
+								<?php foreach ($models as $model) { 
+									if($model->model_type == "GPT-3"){ ?>
+										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
+									<?php } } ?>
 							</optgroup>
 							<optgroup label="GPT-4">
-								<option value="gpt-4" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4') { echo 'selected'; } ?>>gpt-4</option>
-								<option value="gpt-4-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-0613') { echo 'selected'; } ?>>gpt-4-0613</option>
-								<option value="gpt-4-32k" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-32k') { echo 'selected'; } ?>>gpt-4-32k</option>
-								<option value="gpt-4-32k-0613" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-32k-0613') { echo 'selected'; } ?>>gpt-4-32k-0613</option>
-								<option value="gpt-4-1106-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-1106-preview') { echo 'selected'; } ?>>gpt-4-1106-preview</option>
-								<option value="gpt-4-vision-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-vision-preview') { echo 'selected'; } ?>>gpt-4-vision-preview</option>
+								<?php foreach ($models as $model) { 
+									if($model->model_type == "GPT-4"){ ?>
+										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
+									<?php } } ?>
 							</optgroup>
 							<optgroup label="Text Davinci">
-								<option value="text-davinci-003" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'text-davinci-003') { echo 'selected'; } ?>>text-davinci-003</option>
+								<?php foreach ($models as $model) { 
+									if($model->model_type == "Text Davinci"){ ?>
+										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
+								<?php } } ?>
 							</optgroup>
 						</select>
 						<label for="floatingAPIModel">API Model</label>
