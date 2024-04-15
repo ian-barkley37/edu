@@ -9,6 +9,7 @@ function handleAction($module_name, $action, $id = null) {
     $result = false;
     $message = '';
 
+    echo $action.'---'.$module_name;
     print_r($_POST); die;
 
     switch ($action) {
