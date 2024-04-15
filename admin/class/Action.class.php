@@ -41,6 +41,9 @@ class Action extends Db {
 	*/
 	public function add(): bool {
 		$this->prepareData();
+
+		print_r($this->array); die;
+
 		$qr = "INSERT INTO $this->table(";
 		$tam = sizeof($this->array);
 		$penultimo = $tam-1;
