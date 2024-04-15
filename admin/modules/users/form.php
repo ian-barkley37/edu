@@ -92,6 +92,7 @@ $permission = isset($edit) && $edit && is_array(json_decode($get->permission)) ?
 	              <div class="row">
 					<?php 
 						renderPermissionSwitch($permission, "prompts", '<i class="fs-5 bi bi-cpu"></i>', "Prompts");
+						renderPermissionSwitch($permission, "models", '<i class="fs-5 bi bi-cpu"></i>', "AI Models");
 						renderPermissionSwitch($permission, "categories", '<i class="fs-5 bi bi-funnel"></i>', "Categories");
 						renderPermissionSwitch($permission, "prompts_output", '<i class="fs-5 bi bi-globe"></i>', "Prompts Output");
 						renderPermissionSwitch($permission, "prompts_tone", '<i class="fs-5 bi bi-chat-heart"></i>', "Prompts Tone");
