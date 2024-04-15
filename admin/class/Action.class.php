@@ -150,7 +150,7 @@ class Action extends Db {
 	* @param Int $id
 	*/
 	 public function delete(int $id): bool {
-		echo "DELETE FROM $this->table WHERE $this->primaryKey = '$id' LIMIT 1"; die;
+		//echo "DELETE FROM $this->table WHERE $this->primaryKey = '$id' LIMIT 1"; die;
 
 		if(!is_array($id)){
 			if(!$this->debugMode)

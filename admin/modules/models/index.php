@@ -22,13 +22,13 @@ require_once(__DIR__."/../../helpers/message-session.php");
           </thead>
            <tbody id="sortableTableBody" data-module="<?php echo $module_name; ?>">
             <?php foreach ($get as $show) {?>
-             <tr data-id="<?php echo $show->model_id; ?>">
+             <tr data-id="<?php echo $show->id; ?>">
               <td class="handle" style="cursor: move;">&#9776;</td>
 
               <td><?php echo $show->model_name; ?></td>
               <td><?php echo $show->model_type; ?></td>   
               <td class="text-end">
-                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal" data-module="<?php echo $module_name; ?>"  data-id="<?php echo $show->model_id; ?>"><i class="bi bi-trash-fill fs-6"></i></button>
+                <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteModal" data-module="<?php echo $module_name; ?>"  data-id="<?php echo $show->id; ?>"><i class="bi bi-trash-fill fs-6"></i></button>
               </td>
             </tr>
             <?php } ?>
