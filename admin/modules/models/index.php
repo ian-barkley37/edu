@@ -15,7 +15,6 @@ require_once(__DIR__."/../../helpers/message-session.php");
           <thead>
             <tr>
               <th scope="col" style="width: 1%;"></th>
-              <th scope="col">#</th>
               <th scope="col">Name</th>
               <th scope="col">Type</th>
               <th scope="col" class="text-end">Action</th>
@@ -26,7 +25,6 @@ require_once(__DIR__."/../../helpers/message-session.php");
              <tr data-id="<?php echo $show->model_id; ?>">
               <td class="handle" style="cursor: move;">&#9776;</td>
 
-              <td><img width="45" src="<?php echo $base_url."/public_uploads/".$show->image; ?>"  onerror="this.src='https://placehold.co/150x150'"></td>
               <td><?php echo $show->model_name; ?></td>
               <td><?php echo $show->model_type; ?></td>   
               <td class="text-end">

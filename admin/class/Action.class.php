@@ -150,6 +150,8 @@ class Action extends Db {
 	* @param Int $id
 	*/
 	 public function delete(int $id): bool {
+		echo $id; die;
+
 		if(!is_array($id)){
 			if(!$this->debugMode)
 				return $this->pdo->exec("DELETE FROM $this->table WHERE $this->primaryKey = '$id' LIMIT 1");
