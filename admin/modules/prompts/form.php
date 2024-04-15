@@ -32,7 +32,22 @@ if (isset($_REQUEST['action']) && $_REQUEST['action'] == "edit") {
 $getPromptsOutput = $prompts_output->getList();
 $getPromptsTone = $prompts_tone->getList();
 $getPromptsWriting = $prompts_writing->getList();
+
 $models = $models->getList();
+$gpt3 = array();
+$gpt4 = array();
+$gpt_text = array();
+foreach ($models as $model) { 
+	if($model->model_type == "GPT-3"){
+		$gpt3[]=$model->model_name;
+	}
+	elseif($model->model_type == "GPT-4"){
+		$gpt4[]=$model->model_name;
+	}
+	else{
+		$gpt_text[]=$model->model_name;
+	}
+}
 
 function generateSuggestionsField($suggestions = null) {
 	$valueAttribute = $suggestions ? ' value="' . htmlspecialchars($suggestions) . '"' : '';
@@ -289,23 +304,19 @@ include(__DIR__."/models-info.php");
 					<div class="form-floating mb-3">
 						<select name="API_MODEL" class="form-control form-select" id="floatingAPIModel" required>
 							<optgroup label="GPT-3">
-								<?php foreach ($models as $model) { 
-									if($model->model_type == "GPT-3"){ ?>
-										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
-									<?php } } ?>
+								<?php foreach ($gpt3 as $name) { ?>
+										<option value="<?php echo $name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $name) { echo 'selected'; } ?>><?php echo $name; ?></option>
+									<?php } ?>
 							</optgroup>
 							<optgroup label="GPT-4">
-								<?php foreach ($models as $model) { 
-									print_r($model);
-									if($model->model_type == "GPT-4"){ ?>
-										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
-									<?php } } ?>
+								<?php foreach ($gpt4 as $name) { ?>
+										<option value="<?php echo $name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $name) { echo 'selected'; } ?>><?php echo $name; ?></option>
+									<?php } ?>
 							</optgroup>
 							<optgroup label="Text Davinci">
-								<?php foreach ($models as $model) { 
-									if($model->model_type == "Text Davinci"){ ?>
-										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
-								<?php } } ?>
+								<?php foreach ($gpt_text as $name) { ?>
+										<option value="<?php echo $name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $name) { echo 'selected'; } ?>><?php echo $name; ?></option>
+								<?php } ?>
 							</optgroup>
 						</select>
 						<label for="floatingAPIModel">API Model</label>
