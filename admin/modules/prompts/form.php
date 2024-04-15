@@ -296,6 +296,7 @@ include(__DIR__."/models-info.php");
 							</optgroup>
 							<optgroup label="GPT-4">
 								<?php foreach ($models as $model) { 
+									print_r($model);
 									if($model->model_type == "GPT-4"){ ?>
 										<option value="<?php echo $model->model_name; ?>" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == $model->model_name) { echo 'selected'; } ?>><?php echo $model->model_name; ?></option>
 									<?php } } ?>
