@@ -476,7 +476,7 @@ const escapeHtml = (str) => {
 					return false;
 				}
 						//Chat limit
-				const json = JSON.parse('['+data+']');
+				const json = JSON.parse(e.data);
 				if(json.error === "[CHAT_LIMIT]"){
 					const modalElement = document.getElementById('modalDemo');
 					const modalInstance = new bootstrap.Modal(modalElement);
