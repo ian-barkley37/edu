@@ -43,6 +43,11 @@ foreach ($models as $model) {
 	}
 	elseif($model->model_type == "GPT-4"){
 		$gpt4[]=$model->model_name;
+
+		if($model->model_name == 'gpt-4'){
+			$gpt4[] = 'gpt-4o';
+			$gpt4[] = 'gpt-4o-mini';
+		}
 	}
 	else{
 		$gpt_text[]=$model->model_name;

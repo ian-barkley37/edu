@@ -28,7 +28,7 @@
 
 						<tr>
 							<td>gpt-3.5-turbo-0613</td>
-							<td>Snapshot of gpt-3.5-turbo from June 13th 2023 with function calling data. Unlike gpt-3.5-turbo, this model will not receive updates, and will be deprecated 3 months after a new version is released.	</td>
+							<td>Snapshot of gpt-3.5-turbo from June 13th 2023 with function calling data. Unlike gpt-3.5-turbo, this model will not receive updates, and will be deprecated 3 months after a new version is released.  </td>
 							<td>4,096 tokens</td>
 							<td>Up to Sep 2021</td>
 						</tr>
@@ -42,7 +42,7 @@
 
 						<tr>
 							<td>gpt-3.5-turbo-0613</td>
-							<td>Snapshot of gpt-3.5-turbo from June 13th 2023 with function calling data. Unlike gpt-3.5-turbo, this model will not receive updates, and will be deprecated 3 months after a new version is released.	</td>
+							<td>Snapshot of gpt-3.5-turbo from June 13th 2023 with function calling data. Unlike gpt-3.5-turbo, this model will not receive updates, and will be deprecated 3 months after a new version is released. </td>
 							<td>4,096 tokens</td>
 							<td>Up to Sep 2021</td>
 						</tr>
@@ -62,6 +62,19 @@
 						</tr>
 
 						<tr>
+							<td>gpt-4o</td>
+							<td>High-intelligence flagship model for complex, multi-step tasks. GPT-4o is cheaper and faster than GPT-4 Turbo.</td>
+							<td>4,096 tokens</td>
+							<td> Up to Oct 2023</td>
+						</tr>
+						<tr>
+							<td>gpt-4o-mini</td>
+							<td> GPT-4o-mini affordable and intelligent small model for fast, lightweight tasks. GPT-4o mini is cheaper and more capable than GPT-3.5 Turbo.</td>
+							<td>16,384 tokens</td>
+							<td> Up to Oct 2023</td>
+						</tr>
+
+						<tr>
 							<td>gpt-4-0613</td>
 							<td>Snapshot of gpt-4 from June 13th 2023 with function calling data. Unlike gpt-4, this model will not receive updates, and will be deprecated 3 months after a new version is released.</td>
 							<td>8,192 tokens</td>
@@ -70,7 +83,7 @@
 
 						<tr>
 							<td>gpt-4-32k</td>
-							<td>Same capabilities as the base gpt-4 mode but with 4x the context length. Will be updated with our latest model iteration.	</td>
+							<td>Same capabilities as the base gpt-4 mode but with 4x the context length. Will be updated with our latest model iteration.   </td>
 							<td>32,768 tokens</td>
 							<td>Up to Sep 2021</td>
 						</tr>
