@@ -88,10 +88,23 @@
 							<td>Up to nov 2023</td>
 						</tr>
 						<tr>
-							<td>gpt-4-vision-preview/td>
+							<td>gpt-4-vision-preview</td>
 							<td>gpt-4-vision-preview</td>
 							<td>32,768 tokens</td>
 							<td>Up to Nov 2023</td>
+						</tr>
+
+						<tr>
+							<td>gpt-4o-preview</td>
+							<td>gpt-4o-preview</td>
+							<td>4,096 tokens</td>
+							<td>Up to Oct 2023</td>
+						</tr>
+						<tr>
+							<td>gpt-4o-mini-preview</td>
+							<td>gpt-4o-mini-preview</td>
+							<td>16,384 tokens</td>
+							<td>Up to Oct 2023</td>
 						</tr>
 
 						<tr>
