@@ -34,6 +34,7 @@ if ($isLogged && !@$share) {
                 'datetime' => $message->created_at,
                 'total_characters' => $message->total_characters,
                 'saved' => (bool)$message->saved,
+                'vision_img' => $message->vision_img
             ];
         }
     }
@@ -83,6 +84,7 @@ if ($isLogged && !@$share) {
                 if (isset($message['total_characters'])) {
                     $_POST['total_characters'] = $message['total_characters'];
                 }
+                @$_POST['vision_img'] = @$message['vision_img'];
                 $messages = new Messages();
                 if ($messages->add()) {
                     $hasItem = true;

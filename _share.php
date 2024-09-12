@@ -66,6 +66,10 @@ require_once("modules/customer/chat-session.php");
                     <div class="share-chat-thread">
                         <?php 
                         foreach ($getByThread as $showByThread) {
+                            $vision_img = "";
+                            if($showByThread->vision_img){
+                                $vision_img = $showByThread->vision_img;
+                             }
                          if($showByThread->role != "system"){
                          $isImageBlock = false;
 
@@ -103,7 +107,7 @@ require_once("modules/customer/chat-session.php");
                                                     <?php } ?>                                            
                                                 </div><!--chat-actions-->
                                             </div>
-                                            <div class="message-text"><div class="chat-response"><?php echo $content; ?></div></div>
+                                            <div class="message-text"><div class="chat-response"><?php  if($vision_img) echo "<img class='thumbnail-vision-img' src='/public_uploads/vision/".$vision_img."'>"; ?><?php echo $isImageBlock ? $content : removeCustomInput(stripslashes($content)); ?></div></div>
                                             <div class="date-chat"><img src="<?php echo $base_url;?>/img/icon-clock.svg"> <?php echo $showByThread->created_at; ?></div>
                                         </div>
                                     </div>
