@@ -586,14 +586,14 @@ h1, h2, h3, h4, h5, h6 {
 .chat-input{
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    /* justify-content: space-between; */
     gap: 20px;
     position: relative;
     padding-left: 0.5%;
     flex-wrap: nowrap;
 }
 .chat-input textarea, .chat-input input{
-    width: 100%;
+    width: 100% !important;
     margin-bottom: 0;
     border: 1px solid #E0E4E7;
     resize: none;
@@ -624,8 +624,9 @@ h1, h2, h3, h4, h5, h6 {
 .btn-send-chat {
     background: linear-gradient(180deg, #1995F0 0%, #0072C6 100%);
     color: #FFF;
+    height: 60px;
     margin-left: auto; 
-    margin-right: -105px;
+    /* margin-right: -105px; */
 }
 .btn-send-chat:hover, .btn-send-chat:active, .btn-send-chat:focus, .btn-send-chat:visited{
     background: linear-gradient(180deg, #0067b3 0%, #0072C6 100%);
@@ -1768,7 +1769,8 @@ hr{
 }
 
 .image-upload-wrapper {
-    width: 60px;
+    width: 100%;
+    max-width: 60px;
     height: 60px;
     min-width: 20px;
     min-height: 20px;
@@ -2100,7 +2102,7 @@ hr{
         box-shadow: 1px -6px 58px 1px #0069b778;
     }
     .chat-input{
-        gap:2px;
+        gap: 10px;
         align-items: center;
         justify-content: space-between;
         padding-left: 0.5%;
@@ -2112,6 +2114,7 @@ hr{
         width: 50%;
         height: 70px;
         border-radius: 3px;
+        width: 70% !important;
     }
     
     .image-upload-wrapper {
@@ -2126,6 +2129,7 @@ hr{
         border-radius: 3px;
         margin-left: auto;
         width: 40px;
+        height: 40px;
     }
     .message-area-bottom{
         padding: 10px 12px;
@@ -2322,3 +2326,12 @@ hr{
         min-width: 300px;
     }
 }
+
+.calendly-badge-widget .calendly-badge-content{
+    white-space: nowrap !important;
+      height: auto !important;      
+      padding-block: 6px !important;      
+      font-weight: 500 !important;      
+      font-size: 12px !important;
+}
+
