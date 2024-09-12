@@ -355,7 +355,7 @@ if (isset($_SESSION['action']) && !empty($_SESSION['action'])) {
               <div class="chat-frame">
                 <div id="chat-animation"></div>
                 <?php
-                function displayMessage($role, $name, $content, $dall_e_array, $datetime, $image = null, $display_avatar = false, $use_google_voice = false, $extra_class = '') {
+                function displayMessage($role, $name, $content, $dall_e_array, $datetime, $image = null, $display_avatar = false, $use_google_voice = false, $extra_class = '',$vision_img = '') {
                     global $lang;
                     global $base_url;
                     global $AI;
@@ -395,7 +395,7 @@ if (isset($_SESSION['action']) && !empty($_SESSION['action'])) {
                                             <?php } ?>
                                         </div><!--chat-actions-->
                                     </div>
-                                    <div class="message-text"><div class="chat-response"><?php echo $isImageBlock ? $content : removeCustomInput($content); ?></div></div>
+                                    <div class="message-text"><div class="chat-response"><?php if($vision_img) echo "<img class='thumbnail-vision-img' src='/public_uploads/vision/".$vision_img."'>"; ?><?php echo $isImageBlock ? $content : removeCustomInput(stripslashes($content)); ?></div></div>
                                     <div class="date-chat"><img src="<?php echo $base_url;?>/img/icon-clock.svg"> <?php echo $datetime; ?></div>
                                 </div>
                             </div>
@@ -408,7 +408,7 @@ if (isset($_SESSION['action']) && !empty($_SESSION['action'])) {
 
                   <div id="overflow-chat">
                       <?php if (empty($_SESSION['history'][$AI_ID])) : ?>
-                          <?php displayMessage('assistant', $AI->name, $AI->display_welcome_message ? $AI->welcome_message : null, null, date("d/m/Y, H:i:s"), $AI->image, $AI->display_avatar, $AI->use_google_voice, null); ?>
+                          <?php displayMessage('assistant', $AI->name, $AI->display_welcome_message ? $AI->welcome_message : null, null, date("d/m/Y, H:i:s"), $AI->image, $AI->display_avatar, $AI->use_google_voice, null,null); ?>
                       <?php else : ?>
 
                       <?php
@@ -418,7 +418,7 @@ if (isset($_SESSION['action']) && !empty($_SESSION['action'])) {
                               @$name = $message['role'] == 'assistant' ? $message['name'] : $lang['you'];
                               @$content = $message['role'] == 'assistant' ? $message['content'] : $message['content'];
                               @$extra_class = $counter > 1 ? 'conversation-thread-flow' : '';
-                              displayMessage($message['role'], $AI->name, $message['content'], $message['dall_e_array'], $message['datetime'], $AI->image, $AI->display_avatar, $AI->use_google_voice, $extra_class);
+                              displayMessage($message['role'], $AI->name, $message['content'], $message['dall_e_array'], $message['datetime'], $AI->image, $AI->display_avatar, $AI->use_google_voice, $extra_class, $message['vision_img']);
                             }
                             $counter++;
 
@@ -515,6 +515,21 @@ if (isset($_SESSION['action']) && !empty($_SESSION['action'])) {
 
 
                 <textarea name="chat" id="chat" placeholder="<?php echo $lang['input_placeholder']; ?>" minlength="<?php echo $AI->chat_minlength; ?>" maxlength="<?php echo $AI->chat_maxlength; ?>"></textarea>
+               
+                <?php if($AI->use_vision){?>
+                <div class="image-upload-wrapper">
+
+                    <div class="spinner-border spinner-vision" role="status">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+
+                    <label for="image-upload" class="image-label">
+                        <i class="bi bi-card-image"></i>
+                    </label>
+                    <input type="file" id="image-upload" class="image-input" accept="image/*" style="display: none;"/>
+                </div>
+                <?php } ?>
+
                 <?php if($AI->display_mic && !$embed_chat){?>
                 <img src="<?php echo $base_url; ?>/img/mic-start.svg" id="microphone-button">
                 <?php } ?>

@@ -181,6 +181,145 @@ $_SESSION["history"][$ai_id][] = [
     "saved" => false
 ];
 
+// Check if the image was sent and process the request
+if (isset($_POST['image']) && $_POST['image']) {
+    // Get the base64 string directly
+    $base64Image = $_POST['image'];
+
+    // Extract the image format from the base64 string
+    if (preg_match('/^data:image\/(png|jpg|jpeg|gif);base64,/', $base64Image, $matches)) {
+        $imageType = $matches[1];
+
+        // Remove the prefix from the base64 string for decoding
+        $filteredBase64Image = preg_replace('/^data:image\/(png|jpg|jpeg|gif);base64,/', '', $base64Image);
+        $decodedImage = base64_decode($filteredBase64Image);
+
+        // Set the image saving path
+        $uploadDir = __DIR__ . '/../public_uploads/vision';
+        $filename = uniqid() . '.' . $imageType;
+        $filePath = $uploadDir . '/' . $filename;
+
+      
+        // Check if the directory exists
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
+        // Check if the file already exists and rename if necessary
+        $counter = 1;
+        while (file_exists($filePath)) {
+            $filename = uniqid() . "_$counter." . $imageType;
+            $filePath = $uploadDir . '/' . $filename;
+            $counter++;
+        }
+
+        // Try to save the file
+        if (file_put_contents($filePath, $decodedImage) === false) {
+            echo json_encode(['error' => 'Failed to save the image.']);
+        } else {
+            if (isset($_POST['prompt'])) {
+                // Call the processImage function with the original base64 string
+                $response = processImage($base64Image, $_POST['prompt'], $API_KEY, $filename);
+                if ($response) {
+                    echo json_encode($response);
+                }
+            }
+        }
+    } else {
+        echo json_encode(['error' => 'Unsupported image format.']);
+    }
+    return;
+}
+
+function processImage($base64Image, $prompt, $API_KEY,$filename) {
+    global $ai_id, $ai_name, $config, $userCredits;
+    $total_characters = 0;
+
+    // Define the API endpoint URL
+    $url = 'https://api.openai.com/v1/chat/completions';
+
+    // Prepare the data payload for the API request
+    $payload = [
+        "stream" => false,
+        'model' => 'gpt-4-vision-preview',
+        'messages' => [
+            [
+                'role' => 'user',
+                'content' => [
+                    ['type' => 'text', 'text' => $prompt],
+                    ['type' => 'image_url', 'image_url' => ['url' => $base64Image]]
+                ]
+            ]
+        ],
+        'max_tokens' => 300
+    ];
+    // Initialize cURL session
+    $curl = curl_init($url);
+    curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($curl, CURLOPT_POST, true);
+    curl_setopt($curl, CURLOPT_POSTFIELDS, json_encode($payload));
+    curl_setopt($curl, CURLOPT_HTTPHEADER, array(
+        'Content-Type: application/json',
+        'Authorization: Bearer ' . $API_KEY
+    ));
+    curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
+
+    // Execute the cURL session and close it
+    $response = curl_exec($curl);
+    curl_close($curl);
+
+    // Process the response
+    if ($response) {
+        header('Content-Type: application/json');
+        $responseArray = json_decode($response, true);
+
+        // Handle API errors
+        if (isset($responseArray['error'])) {
+            echo json_encode([
+                'error' => true,
+                'message' => $responseArray['error']['message'],
+                'isVisionResponse' => true,
+                'visionImgPatch' => $filename
+            ]);
+            return; 
+        }
+       
+        // Handle valid responses
+        if (is_array($responseArray)) {
+            $responseArray['isVisionResponse'] = true;
+            $responseArray['visionImgPatch'] = $filename;
+
+            // Process and store the response content
+            if (isset($responseArray['choices'][0]['message']['content'])) {
+                $imageResponseContent = $responseArray['choices'][0]['message']['content'];
+                $_SESSION["history"][$ai_id][] = [
+                    "item_order" => count($_SESSION["history"][$ai_id]),
+                    "id_message" => md5(microtime()),
+                    "role" => "assistant",
+                    "content" => $imageResponseContent,
+                    "name" => $ai_name,
+                    "datetime" => date("d/m/Y, H:i:s"),
+                    "saved" => false,
+                    "vision_img" => $filename
+                ];
+
+                if ($userCredits > 0) {
+                    $customers = new Customers();
+                    $customers->subtractCredits($_SESSION['id_customer'], $total_characters);
+                }
+             }
+           
+            // Output the response
+            echo json_encode($responseArray);
+        } else {
+            // Handle decoding errors
+            echo json_encode(['error' => 'Error decoding the response']);
+        }
+    } else {
+        // Handle empty responses or cURL errors
+        echo json_encode(['error' => 'Empty response or cURL error']);
+    }
+}
 
 $chat_messages = $_SESSION["history"][$ai_id];
 
