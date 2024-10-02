@@ -113,7 +113,8 @@ require_once(__DIR__."/../../helpers/message-session.php");
                 <?php } else { ?>
                   No
                 <?php } ?>
-              </td>        
+              </td> 
+              <td><?php if ($show->use_vision) echo "Yes"; else echo "No";?></td>       
               <td>
               <?php 
               if($getPromptPackage){

@@ -301,6 +301,10 @@ include(__DIR__."/models-info.php");
 								<option value="gpt-4-1106-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-1106-preview') { echo 'selected'; } ?>>gpt-4-1106-preview</option>
 								<option value="gpt-4-vision-preview" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4-vision-preview') { echo 'selected'; } ?>>gpt-4-vision-preview</option>
 							</optgroup>
+							<optgroup label="GPT-4o">
+								<option value="gpt-4o" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4o') { echo 'selected'; } ?>>gpt-4o</option>
+								<option value="gpt-4o-mini" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'gpt-4o-mini') { echo 'selected'; } ?>>gpt-4o-mini</option>
+							</optgroup>
 							<optgroup label="Text Davinci">
 								<option value="text-davinci-003" <?php if (isset($edit) && $edit && ($get->API_MODEL ?? '') == 'text-davinci-003') { echo 'selected'; } ?>>text-davinci-003</option>
 							</optgroup>
@@ -342,6 +346,21 @@ include(__DIR__."/models-info.php");
 			</div>
 		</fieldset>
 
+		<fieldset class="border rounded-2 p-3 mb-4">
+			<legend><h5> Show Vision (Image reading) in chat</h5></legend>
+			<div class="row align-middle">
+
+
+				<div class="col-md-12">
+					<div class="form-check form-switch mb-3 custom-switch">
+						<input class="form-check-input" type="checkbox" id="floatingDisplayVision" <?php if (isset($edit) && $edit && ($get->use_vision ?? 0) == 1) { echo 'checked'; } ?> onchange="updateSwitchValue('floatingDisplayVision', 'hiddenDisplayVision')">
+						<input type="hidden" name="use_vision" id="hiddenDisplayVision" value="<?php echo isset($edit) && $edit ? $get->use_vision : 0; ?>">
+						<label class="form-check-label" for="floatingDisplayVision">Use Vision in chat</label>
+					</div>
+				</div>
+
+			</div>
+		</fieldset>	
 
 		<fieldset class="border rounded-2 p-3 mb-4">
 			<legend><h5><span data-feather="mic"></span> Speechto Text - Google (Using Microphone)</h5></legend>
