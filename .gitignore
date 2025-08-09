@@ -6,3 +6,7 @@ local.php
 .idea/
 .htaccess.swp
 .env
+
+# Local dev
+.env.local
+docker/ca/do-mysql-ca.pem

@@ -1,0 +1,11 @@
+services:
+  web:
+    build: ./docker
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html:cached
+      # Optional: mount DO CA cert if you’ll connect to the managed DB from local
+      - ./docker/ca/do-mysql-ca.pem:/etc/ssl/certs/do-mysql-ca.pem:ro
+    restart: unless-stopped
+
